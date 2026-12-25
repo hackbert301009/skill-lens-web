@@ -43,7 +43,7 @@ const links = [
         href="/leichte-sprache"
         class="hidden items-center gap-2 whitespace-nowrap rounded-full border-2 border-brand-600 px-3.5 py-2 font-display font-semibold text-brand-600 no-underline hover:bg-brand-soft sm:inline-flex"
       >
-        <Icon name="book" class="h-5 w-5" /> Leichte Sprache
+        <Icon name="book" class="h-5 w-5" /> Einfache Sprache
       </a>
       <a href="/kontakt" class="btn btn-primary hidden sm:inline-flex">Kontakt</a>
 
@@ -67,7 +67,7 @@ const links = [
   <div id="nav-mobile" class="hidden min-h-0 overflow-y-auto overscroll-contain border-t border-line bg-paper xl:hidden">
     <div class="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-4">
       {
-        [...links, { href: '/leichte-sprache', label: 'Leichte Sprache' }].map((l) => (
+        [...links, { href: '/leichte-sprache', label: 'Einfache Sprache' }].map((l) => (
           <a
             href={l.href}
             aria-current={isActive(l.href) ? 'page' : undefined}

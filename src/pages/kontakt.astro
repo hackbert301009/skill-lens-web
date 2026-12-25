@@ -15,7 +15,7 @@ const channels = [
     eyebrow="Sag Hallo"
     icon="mail"
     title="Kontakt aufnehmen"
-    lead="Ob Familie, Werkstatt oder Wohngruppe: Schreib uns, was du brauchst. Wir melden uns bei dir."
+    lead="Ob Familie, Werkstatt oder Wohngruppe: Schreib mir, was du brauchst. Ich melde mich bei dir."
   />
 
   <section class="pb-24">
@@ -63,7 +63,7 @@ const channels = [
           <p id="form-status" class="text-lg font-semibold" role="status" aria-live="polite"></p>
         </div>
         <p class="mt-4 text-base text-muted">
-          Mit dem Absenden bist du einverstanden, dass wir deine Angaben zur Beantwortung nutzen. Mehr in der
+          Mit dem Absenden bist du einverstanden, dass ich deine Angaben zur Beantwortung nutze. Mehr in der
           <a href="/datenschutz" class="font-semibold text-brand-600">Datenschutzerklärung</a>.
         </p>
       </form>
@@ -85,7 +85,7 @@ const channels = [
         </div>
         <div class="mt-6 rounded-2xl border border-line bg-grass-soft p-5 text-lg text-ink">
           <span class="inline-flex items-center gap-2 font-semibold text-grass"><Icon name="heart" class="h-5 w-5" /> Ein Herzensprojekt</span>
-          <p class="mt-1 text-base text-muted">Wir antworten persönlich, kein Vertrieb, kein Newsletter.</p>
+          <p class="mt-1 text-base text-muted">Ich antworte persönlich, kein Vertrieb, kein Newsletter.</p>
         </div>
       </aside>
     </div>
@@ -114,11 +114,11 @@ const channels = [
         status.textContent = 'Danke! Deine Nachricht ist angekommen.';
         status.style.color = 'var(--color-grass)';
       } else {
-        status.textContent = 'Das hat leider nicht geklappt. Schreib uns bitte an Heruth@eyespec-faw.de.';
+        status.textContent = 'Das hat leider nicht geklappt. Schreib mir bitte an Heruth@eyespec-faw.de.';
         status.style.color = 'var(--color-coral-ink)';
       }
     } catch {
-      status.textContent = 'Das hat leider nicht geklappt. Schreib uns bitte an Heruth@eyespec-faw.de.';
+      status.textContent = 'Das hat leider nicht geklappt. Schreib mir bitte an Heruth@eyespec-faw.de.';
       status.style.color = 'var(--color-coral-ink)';
     } finally {
       btn.disabled = false;

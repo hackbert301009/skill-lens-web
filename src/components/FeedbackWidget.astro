@@ -7,11 +7,11 @@ import Icon from './Icon.astro';
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xeolbyyz';
 
 const ratingCaptions: Record<string, string> = {
-  '1': 'Autsch. Erzähl uns, was schiefging.',
-  '2': 'Da geht noch was. Wir hören zu.',
+  '1': 'Autsch. Erzähl mir, was schiefging.',
+  '2': 'Da geht noch was. Ich höre zu.',
   '3': 'Okay, aber Luft nach oben ist da.',
   '4': 'Schön! Was hätte noch zum 5. Stern gefehlt?',
-  '5': 'Yes! Das freut uns richtig.',
+  '5': 'Yes! Das freut mich richtig.',
 };
 ---
 
@@ -44,7 +44,7 @@ const ratingCaptions: Record<string, string> = {
 
   <div class="fw-head">
     <p class="eyebrow mb-2"><Icon name="heart" class="h-5 w-5" /> Kurz und persönlich</p>
-    <h2 id="fw-title" class="text-2xl">Sag uns, was du denkst</h2>
+    <h2 id="fw-title" class="text-2xl">Sag mir, was du denkst</h2>
     <p class="mt-1 text-base text-muted">Ein echter Mensch liest jede Nachricht. Versprochen.</p>
   </div>
 
@@ -112,7 +112,7 @@ const ratingCaptions: Record<string, string> = {
       <p id="fw-status" class="text-lg font-semibold" role="status" aria-live="polite"></p>
     </div>
     <p class="mt-4 text-sm text-muted">
-      Mit dem Absenden bist du einverstanden, dass wir deine Angaben zur Beantwortung nutzen. Mehr in der
+      Mit dem Absenden bist du einverstanden, dass ich deine Angaben zur Beantwortung nutze. Mehr in der
       <a href="/datenschutz" class="font-semibold text-brand-600">Datenschutzerklärung</a>.
     </p>
   </form>
@@ -165,14 +165,14 @@ const ratingCaptions: Record<string, string> = {
       starsBlock.hidden = true;
       typInput.value = 'Support / Beschwerde';
       subjectInput.value = '🆘 Support-Anfrage über Skill-Lens';
-      messageLabel.textContent = 'Wobei können wir helfen?';
+      messageLabel.textContent = 'Wobei kann ich helfen?';
       message.placeholder = 'Beschreib kurz, was nicht funktioniert oder wo es hakt.';
       message.required = true;
       emailLabel.textContent = 'E-Mail (für die Antwort)';
-      emailHint.textContent = 'Ohne E-Mail können wir dir leider nicht antworten.';
+      emailHint.textContent = 'Ohne E-Mail kann ich dir leider nicht antworten.';
       email.required = true;
       submitLabel.textContent = 'Anfrage senden';
-      document.getElementById('fw-title').textContent = 'Wobei dürfen wir helfen?';
+      document.getElementById('fw-title').textContent = 'Wobei darf ich helfen?';
     } else {
       starsBlock.hidden = false;
       typInput.value = 'Bewertung';
@@ -184,7 +184,7 @@ const ratingCaptions: Record<string, string> = {
       emailHint.textContent = 'Nur nötig, wenn du eine Antwort möchtest.';
       email.required = false;
       submitLabel.textContent = 'Bewertung senden';
-      document.getElementById('fw-title').textContent = 'Sag uns, was du denkst';
+      document.getElementById('fw-title').textContent = 'Sag mir, was du denkst';
     }
   }
 
@@ -246,11 +246,11 @@ const ratingCaptions: Record<string, string> = {
         form.reset();
         setRating(0);
       } else {
-        status.textContent = 'Das hat leider nicht geklappt. Schreib uns bitte an Heruth@eyespec-faw.de.';
+        status.textContent = 'Das hat leider nicht geklappt. Schreib mir bitte an Heruth@eyespec-faw.de.';
         status.style.color = 'var(--color-coral-ink)';
       }
     } catch {
-      status.textContent = 'Das hat leider nicht geklappt. Schreib uns bitte an Heruth@eyespec-faw.de.';
+      status.textContent = 'Das hat leider nicht geklappt. Schreib mir bitte an Heruth@eyespec-faw.de.';
       status.style.color = 'var(--color-coral-ink)';
     } finally {
       submitBtn.disabled = false;

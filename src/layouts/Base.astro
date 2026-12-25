@@ -6,8 +6,8 @@ import FeedbackWidget from '../components/FeedbackWidget.astro';
 
 interface Props { title?: string; description?: string }
 const {
-  title = 'Skill-Lens · Assistenz-App in Leichter Sprache',
-  description = 'Skill-Lens hilft Menschen mit Lernschwierigkeiten, Alltagsaufgaben Schritt für Schritt selbst zu schaffen. In Leichter Sprache, mit Kamera-Hilfe, offline und ohne Cloud.',
+  title = 'Skill-Lens · Assistenz-App in einfacher Sprache',
+  description = 'Skill-Lens hilft Menschen mit Lernschwierigkeiten, Alltagsaufgaben Schritt für Schritt selbst zu schaffen. In einfacher Sprache, mit Kamera-Hilfe, offline und ohne Cloud.',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = new URL('/og.png', Astro.site).href;

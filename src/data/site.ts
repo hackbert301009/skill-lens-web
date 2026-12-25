@@ -16,7 +16,7 @@ export const detectFlow: { icon: IconName; title: string; text: string; tone: 'b
 
 export const features: { icon: IconName; title: string; text: string }[] = [
   { icon: 'camera', title: 'Kamera-Hilfe', text: 'Die App vergleicht das Kamerabild direkt auf dem Gerät mit einem Foto. Das ist eine Hilfe und kein Nachweis.' },
-  { icon: 'voice', title: 'Leichte Sprache und Vorlesen', text: 'In einfachen Worten geschrieben, und jeder Schritt wird vorgelesen. Stimme und Tempo kannst du einstellen. Eine Prüfgruppe hat die Texte noch nicht geprüft.' },
+  { icon: 'voice', title: 'Einfache Sprache und Vorlesen', text: 'In einfachen Worten geschrieben, und jeder Schritt wird vorgelesen. Stimme und Tempo kannst du einstellen. Eine Prüfgruppe hat die Texte noch nicht geprüft.' },
   { icon: 'steps', title: 'Schritt für Schritt', text: 'Ruhige Begleitung mit sanften Hinweisen statt Fehlermeldungen.' },
   { icon: 'star', title: 'Sticker ohne Wettbewerb', text: 'Belohnung nur für dich, ohne Vergleich mit anderen.' },
   { icon: 'people', title: 'Mehrere Personen, ein Gerät', text: 'Eigene Profile mit eigenem Fortschritt, Stickern und Berichten. Ideal für ein gemeinsames Tablet.' },
@@ -38,11 +38,11 @@ export const editions = [
   {
     name: 'Lokal',
     price: '0 €',
-    tag: 'Gratis, für immer',
+    tag: 'Kostenlos',
     tone: 'grass' as const,
     lead: 'Aufgaben, Fotos und Namen bleiben auf dem Gerät. Ohne Konto.',
     items: [
-      'Alle Kernfunktionen: Kamera-Hilfe, Leichte Sprache, Vorlesen, Berichte',
+      'Alle Kernfunktionen: Kamera-Hilfe, einfache Sprache, Vorlesen, Berichte',
       'Üben ohne Internet',
       'Aufgaben teilen von Hand per QR oder Datei',
     ],
