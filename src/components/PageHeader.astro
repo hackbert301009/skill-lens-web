@@ -13,7 +13,7 @@ const { eyebrow, icon, title, lead } = Astro.props;
         {icon && <Icon name={icon} class="h-5 w-5" />} {eyebrow}
       </p>
     )}
-    <h1 class="text-4xl sm:text-5xl">{title}</h1>
+    <h1 class="text-[clamp(1.5rem,8.4vw,2.25rem)] wrap-break-word sm:text-5xl">{title}</h1>
     {lead && <p class="mx-auto mt-5 max-w-2xl text-xl text-muted">{lead}</p>}
   </div>
 </header>

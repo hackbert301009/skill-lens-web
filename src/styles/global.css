@@ -72,6 +72,8 @@
 
   a { color: var(--color-brand-600); text-underline-offset: 3px; }
   a:hover { text-decoration: underline; }
+  /* Links im Fliesstext nicht nur an der Farbe erkennbar machen */
+  main p a:not(.btn), .prose a:not(.btn) { text-decoration: underline; }
 
   /* Always-visible, high-contrast focus for keyboard users */
   :focus-visible {

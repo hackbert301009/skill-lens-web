@@ -17,9 +17,9 @@ const links = [
 ];
 ---
 
-<header class="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur">
-  <nav class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3" aria-label="Hauptnavigation">
-    <a href="/" class="rounded-lg" aria-label="Skill-Lens Startseite"><Logo /></a>
+<header class="sticky top-0 z-40 flex max-h-dvh flex-col border-b border-line bg-paper/85 backdrop-blur">
+  <nav class="mx-auto flex w-full max-w-7xl shrink-0 items-center justify-between gap-3 px-5 py-3" aria-label="Hauptnavigation">
+    <a href="/" class="shrink-0 rounded-lg" aria-label="Skill-Lens Startseite"><Logo /></a>
 
     <div class="hidden items-center gap-1 xl:flex">
       {
@@ -28,7 +28,7 @@ const links = [
             href={l.href}
             aria-current={isActive(l.href) ? 'page' : undefined}
             class:list={[
-              'whitespace-nowrap rounded-full px-3.5 py-2 font-display font-semibold no-underline transition-colors',
+              'whitespace-nowrap rounded-full px-2.5 py-2 font-display font-semibold no-underline transition-colors',
               isActive(l.href) ? 'bg-brand-soft text-brand-600' : 'text-ink hover:bg-surface-2',
             ]}
           >
@@ -38,10 +38,10 @@ const links = [
       }
     </div>
 
-    <div class="flex items-center gap-2">
+    <div class="flex shrink-0 items-center gap-2">
       <a
         href="/leichte-sprache"
-        class="hidden items-center gap-2 rounded-full border-2 border-brand-600 px-3.5 py-2 font-display font-semibold text-brand-600 no-underline hover:bg-brand-soft sm:inline-flex"
+        class="hidden items-center gap-2 whitespace-nowrap rounded-full border-2 border-brand-600 px-3.5 py-2 font-display font-semibold text-brand-600 no-underline hover:bg-brand-soft sm:inline-flex"
       >
         <Icon name="book" class="h-5 w-5" /> Leichte Sprache
       </a>
@@ -64,7 +64,7 @@ const links = [
     </div>
   </nav>
 
-  <div id="nav-mobile" class="hidden border-t border-line bg-paper xl:hidden">
+  <div id="nav-mobile" class="hidden min-h-0 overflow-y-auto overscroll-contain border-t border-line bg-paper xl:hidden">
     <div class="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-4">
       {
         [...links, { href: '/leichte-sprache', label: 'Leichte Sprache' }].map((l) => (
@@ -95,12 +95,16 @@ const links = [
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
     btn.classList.toggle('is-open', open);
+    // Der schwebende Feedback-Knopf laege sonst ueber den letzten Eintraegen.
+    document.documentElement.classList.toggle('menu-offen', open);
   }
 
   btn?.addEventListener('click', () => setOpen(menu?.classList.contains('hidden') ?? false));
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && btn?.getAttribute('aria-expanded') === 'true') setOpen(false);
+    if (e.key !== 'Escape' || btn?.getAttribute('aria-expanded') !== 'true') return;
+    setOpen(false);
+    btn.focus();
   });
 
   document.addEventListener('click', (e) => {
@@ -115,4 +119,7 @@ const links = [
   .sl-icon-close { display: none; }
   .sl-nav-toggle.is-open .sl-icon-menu { display: none; }
   .sl-nav-toggle.is-open .sl-icon-close { display: block; }
+  @media (max-width: 79.99rem) {
+    :global(html.menu-offen .fw-trigger) { display: none; }
+  }
 </style>
