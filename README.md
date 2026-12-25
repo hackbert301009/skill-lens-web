@@ -1,8 +1,8 @@
 # Skill-Lens
 
 Webseite der Assistenz-App **Skill-Lens**, die Menschen mit Lernschwierigkeiten in
-Leichter Sprache Schritt für Schritt durch Alltagsaufgaben führt. Die Kamera bestätigt
-jeden Schritt im echten Moment, komplett offline und ohne Gewinnabsicht.
+Leichter Sprache Schritt für Schritt durch Alltagsaufgaben führt. Die Kamera vergleicht
+dabei mit einem Foto. Das ist eine Hilfe und kein Nachweis. Üben geht ohne Internet.
 
 Live: https://skill-lens.de
 
@@ -21,7 +21,15 @@ npm install
 npm run dev      # lokaler Dev-Server
 npm run build    # Produktions-Build nach ./dist
 npm run preview  # Build lokal ansehen
+npm test         # Regeln für die Release-Angaben
+npm run check:release  # sind Version, Datum und Prüfsummen vollständig?
 ```
+
+## Neue App-Version
+
+Version, Datum, Größe und Prüfsummen stehen in `src/data/release.json`, dazu kommt ein
+Blogartikel. Solange etwas fehlt oder nicht zum GitHub-Release passt, bricht der Build auf
+dem Server ab und die bisherige Website bleibt online.
 
 ## Hosting
 

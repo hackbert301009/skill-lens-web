@@ -4,16 +4,20 @@ import PageHeader from '../components/PageHeader.astro';
 import Icon from '../components/Icon.astro';
 import GuideModal from '../components/GuideModal.astro';
 import DownloadCount from '../components/DownloadCount.astro';
+import release from '../data/release.json';
 
 // Gehostet als GitHub-Release-Anhaenge (nicht im Repo selbst) — jede APK liegt
-// bei ~137 MB (gebündelte On-Device-KI-Modelle für Offline-Betrieb), das
+// bei rund 144 MB (gebündelte On-Device-KI-Modelle für Offline-Betrieb), das
 // überschreitet GitHubs 100-MB-Limit für normale Git-Dateien.
 // Bei einer neuen App-Version: neues Release unter github.com/hackbert301009/skill-lens-web/releases
-// anlegen, alle drei Profil-APKs als Anhang hochladen, die drei Pfade + Version/Größe/Datum hier aktualisieren.
-const APP_VERSION = '1.4.0';
-const APP_SIZE = '137 MB';
-const APP_UPDATED = 'Oktober 2026';
-const RELEASE_BASE = 'https://github.com/hackbert301009/skill-lens-web/releases/download/app-v1.4.0';
+// anlegen, alle drei Profil-APKs als Anhang hochladen, dann src/data/release.json ausfüllen.
+// scripts/check-release.mjs hält den Build auf dem Server an, solange dort etwas fehlt.
+const APP_VERSION = release.version;
+const releaseDay = new Date(`${release.date}T12:00:00Z`);
+const APP_UPDATED = Number.isNaN(releaseDay.valueOf())
+  ? 'noch offen'
+  : new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }).format(releaseDay);
+const RELEASE_BASE = `https://github.com/hackbert301009/skill-lens-web/releases/download/app-v${APP_VERSION}`;
 const PRIVATE_APK_PATH = `${RELEASE_BASE}/skill-lens-private.apk`;
 
 // Skill-Lens gibt es als drei Varianten derselben App (Schule/Werkstatt/Privat
@@ -26,6 +30,8 @@ const profiles = [
     title: 'Schule',
     text: 'Für den Klassenraum: mehrere Teilnehmende auf einmal anlegen, Aufgaben gleichzeitig zuweisen und im Bericht festhalten, wer begleitet hat. Der Belohnungs-Ton ist aus, damit niemand gestört wird.',
     buttonLabel: 'Schulversion',
+    file: 'skill-lens-school.apk',
+    sha256: release.sha256.school,
     apkPath: `${RELEASE_BASE}/skill-lens-school.apk`,
   },
   {
@@ -33,6 +39,8 @@ const profiles = [
     title: 'Werkstatt',
     text: 'Für Werkstätten und Gruppenangebote: alle Gruppen-Werkzeuge, dazu die Tagesleistung statt der Wochen-Lernkurve. Der Belohnungs-Ton ist aus und lässt sich jederzeit anschalten.',
     buttonLabel: 'Werkstattversion',
+    file: 'skill-lens-werkstatt.apk',
+    sha256: release.sha256.werkstatt,
     apkPath: `${RELEASE_BASE}/skill-lens-werkstatt.apk`,
   },
   {
@@ -40,6 +48,8 @@ const profiles = [
     title: 'Privat & Familie',
     text: 'Für zu Hause: ein ruhiger Wochenrückblick statt Nachweis-Auswertung, ohne die Werkzeuge für viele Teilnehmende. Der Belohnungs-Ton ist gleich an.',
     buttonLabel: 'Privatversion',
+    file: 'skill-lens-private.apk',
+    sha256: release.sha256.private,
     apkPath: PRIVATE_APK_PATH,
   },
 ];
@@ -69,6 +79,10 @@ const steps = [
 
 const faqs = [
   {
+    q: 'Ich habe Skill-Lens schon. Wie komme ich zur neuen Version?',
+    a: 'Mach zuerst in der App unter „Sicherung“ eine Sicherung. Fotos sind darin nicht enthalten. Installiere dann dieselbe Version wie bisher, also Schule, Werkstatt oder Privat, einfach über die alte. Lösche die alte App vorher nicht, sonst sind Aufgaben, Fotos und Fortschritt weg.',
+  },
+  {
     q: 'Warum kommt Skill-Lens nicht aus dem Play Store?',
     a: 'Ganz ehrlich: der Play Store kostet Gebühren und verlangt einiges an Bürokratie für ein Ein-Personen-Herzensprojekt. Dafür fehlt hier die Prüfung, die Google im Play Store macht. Lade die App deshalb nur über diese Seite.',
   },
@@ -78,7 +92,7 @@ const faqs = [
   },
   {
     q: 'Was passiert mit meinen Daten und Fotos?',
-    a: 'Nichts, was du nicht willst. Skill-Lens läuft offline, Fotos und Fortschritt bleiben auf dem Gerät. Mehr dazu in der Datenschutzerklärung.',
+    a: 'Nichts, was du nicht willst. Fotos, Namen und Fortschritt bleiben auf dem Gerät, bis du sie selbst teilst. Bei einem Fehler sendet die App technische Angaben ohne Fotos und Aufgaben. Mehr dazu in der Datenschutzerklärung.',
   },
   {
     q: 'Und wenn beim Installieren trotzdem etwas hakt?',
@@ -180,8 +194,23 @@ const faqs = [
       <a class="btn btn-primary mt-8 text-lg" href={PRIVATE_APK_PATH} download>
         <Icon name="download" class="h-5 w-5" /> Skill-Lens herunterladen
       </a>
-      <p class="mt-4 text-base text-muted">Version {APP_VERSION} · ca. {APP_SIZE} · Stand {APP_UPDATED}</p>
+      <p class="mt-4 text-base text-muted">Privatversion {APP_VERSION} · ca. {release.sizeMb} MB · Stand {APP_UPDATED}</p>
     </div>
+    <details class="reveal card mt-6 p-6">
+      <summary class="cursor-pointer font-display text-lg font-bold text-ink">Prüfsummen für alle, die nachrechnen möchten</summary>
+      <p class="mt-3 text-lg text-muted">
+        Mit der Prüfsumme (SHA-256) siehst du, ob deine Datei vollständig und unverändert angekommen ist.
+        Stimmt sie nicht überein, installiere die Datei nicht und melde dich.
+      </p>
+      <dl class="mt-4 flex flex-col gap-4">
+        {profiles.map((p) => (
+          <div>
+            <dt class="font-semibold text-ink">{p.file}</dt>
+            <dd class="break-all font-mono text-sm text-muted">{p.sha256}</dd>
+          </div>
+        ))}
+      </dl>
+    </details>
   </section>
 
   <!-- DOWNLOAD COUNT -->

@@ -7,7 +7,10 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node scripts/check-release.mjs",
     "build": "astro build",
+    "check:release": "node scripts/check-release.mjs --strict",
+    "test": "node --test scripts/release-regeln.test.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
