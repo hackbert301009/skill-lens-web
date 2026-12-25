@@ -20,11 +20,11 @@ export const features: { icon: IconName; title: string; text: string }[] = [
   { icon: 'steps', title: 'Schritt für Schritt', text: 'Ruhige Führung mit Overlay und sanften Hinweisen statt Fehlermeldungen.' },
   { icon: 'star', title: 'Sticker ohne Wettbewerb', text: 'Belohnung nur für dich, ohne Vergleich mit anderen.' },
   { icon: 'people', title: 'Mehrere Personen, ein Gerät', text: 'Eigene Profile mit eigenem Fortschritt, Stickern und Berichten. Ideal für ein gemeinsames Tablet.' },
-  { icon: 'pin', title: 'Betreuer-Modus mit PIN', text: 'Ein geschützter Bereich für Betreuende. Die PIN wird sicher verschlüsselt gespeichert.' },
-  { icon: 'pencil', title: 'Eigene Aufgaben', text: 'Neue Aufgaben selbst anlegen, mit Referenzfoto und eigenem Sprachbefehl.' },
-  { icon: 'report', title: 'Berichte als PDF', text: 'Auswertungen zum Fortschritt für Eltern, Einrichtung und Kostenträger.' },
-  { icon: 'offline', title: 'Offline und privat', text: 'Fotos und Daten bleiben auf dem Gerät. Keine Cloud, kein Konto.' },
-  { icon: 'routine', title: 'Routinen und Tagebuch', text: 'Aufgaben zu Routinen verketten und Erfolge über die Zeit festhalten.' },
+  { icon: 'pin', title: 'Betreuer-Modus mit PIN', text: 'Ein geschützter Bereich für Betreuende. Die PIN selbst speichert die App nicht, nur einen Prüfwert. Vergessen heißt: Die App kann sie nicht zurücksetzen.' },
+  { icon: 'pencil', title: 'Eigene Aufgaben', text: 'Neue Aufgaben selbst anlegen, mit eigenen Fotos und selbst aufgenommener Ansage.' },
+  { icon: 'report', title: 'Berichte als PDF', text: 'Wie oft geübt wurde und was die Kamera nicht erkannt hat. Für Eltern, Einrichtung und Kostenträger. Kein Nachweis über Fähigkeiten.' },
+  { icon: 'offline', title: 'Offline und privat', text: 'Üben geht ohne Internet. Fotos und Namen bleiben auf dem Gerät, außer du teilst sie. Keine Cloud, kein Konto.' },
+  { icon: 'routine', title: 'Tagesplan und Tagebuch', text: 'Mehrere Aufgaben aneinanderreihen, auf Wunsch mit Erinnerung, und Erfolge festhalten.' },
 ];
 
 export const tasks = [

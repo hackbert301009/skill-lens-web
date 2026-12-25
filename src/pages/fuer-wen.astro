@@ -12,12 +12,12 @@ const groups = [
   {
     icon: 'people',
     title: 'Angehörige und Betreuende',
-    text: 'Für Familien und Fachkräfte, die begleiten, anleiten und den Fortschritt festhalten. Ohne bei jedem Schritt danebenstehen zu müssen.',
+    text: 'Für Familien und Fachkräfte, die begleiten, anleiten und das Üben festhalten. Die App wiederholt die Schritte geduldig. Aufsicht ersetzt sie nicht.',
   },
   {
     icon: 'report',
     title: 'Einrichtungen',
-    text: 'Für Werkstätten, Wohngruppen sowie Förder- und Reha-Angebote. Mehrere Personen teilen sich ein Gerät, jede mit eigenem Profil.',
+    text: 'Für Werkstätten, Wohngruppen und Förderangebote. Mehrere Personen teilen sich ein Gerät, jede mit eigenem Profil.',
   },
 ];
 
@@ -53,7 +53,7 @@ const problem = [
     <div class="mx-auto max-w-6xl px-5 py-16">
       <div class="reveal mb-12 max-w-2xl">
         <p class="eyebrow mb-3"><Icon name="lens" class="h-5 w-5" /> Die Ausgangslage</p>
-        <h2 class="text-3xl sm:text-4xl">Warum es einen Unterschied macht</h2>
+        <h2 class="text-3xl sm:text-4xl">Warum es Skill-Lens gibt</h2>
       </div>
       <div class="grid gap-6 md:grid-cols-3">
         {problem.map((p) => (
@@ -66,6 +66,18 @@ const problem = [
       </div>
       <p class="reveal mt-10 max-w-3xl text-2xl font-bold text-ink" style="font-family: var(--font-display)">
         Genau hier setzt Skill-Lens an. Die Kamera bestätigt jeden Schritt im echten Moment, ohne dass jemand ständig danebenstehen muss.
+      </p>
+    </div>
+  </section>
+
+  <!-- GRENZEN -->
+  <section class="mx-auto max-w-4xl px-5 pt-16">
+    <div class="reveal rounded-2xl border border-line bg-brand-soft p-7">
+      <h2 class="text-2xl">Was Skill-Lens nicht ist</h2>
+      <p class="mt-3 text-lg text-muted">
+        Skill-Lens ist eine Übungshilfe. Die App ist keine Therapie und ersetzt keine Begleitung, keine Aufsicht und
+        keine fachliche Einschätzung. Ob und wie gut sie wirkt, hat noch niemand untersucht. Bei Aufgaben mit Hitze,
+        Strom oder scharfen Gegenständen muss jemand dabei sein, der die Person kennt.
       </p>
     </div>
   </section>
