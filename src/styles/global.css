@@ -157,3 +157,13 @@
   .ls p { max-width: 34ch; }
   .ls .ls-item { display: flex; gap: 1rem; align-items: flex-start; }
 }
+
+/* Druck und PDF: nur der Inhalt, siehe scripts/pdf/README.md */
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  body > a, body > header, body > footer, .fw-trigger, .no-print, main header > [aria-hidden='true'] { display: none !important; }
+  main header > div { padding: 0 0 1rem !important; text-align: left !important; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  h2, h3 { break-after: avoid; }
+  main section { padding: 0 !important; max-width: none !important; }
+}

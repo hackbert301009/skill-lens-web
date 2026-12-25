@@ -14,7 +14,7 @@ const PRIVACY_PDF = '/downloads/skill-lens-datenschutzerklaerung.pdf';
     lead="Skill-Lens ist so gebaut, dass möglichst wenig Daten entstehen. Was doch anfällt, erklären wir hier ehrlich."
   />
 
-  <section class="mx-auto max-w-3xl px-5">
+  <section class="no-print mx-auto max-w-3xl px-5">
     <div class="reveal flex flex-col items-start gap-4 rounded-2xl border border-line bg-surface p-6 sm:flex-row sm:items-center">
       <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand-600"><Icon name="report" class="h-6 w-6" /></span>
       <div class="flex-1">
@@ -39,8 +39,8 @@ const PRIVACY_PDF = '/downloads/skill-lens-datenschutzerklaerung.pdf';
       <h2>2. Unser Grundsatz: alles bleibt möglichst bei dir</h2>
       <p>
         Skill-Lens ist bewusst datensparsam. Die eigentliche Nutzung der App läuft direkt auf deinem Gerät.
-        Fotos, Namen, Aufgaben und Fortschritt verlassen dein Gerät nicht, außer du entscheidest dich aktiv für
-        die optionale Cloud-Version.
+        Fotos, Namen, Aufgaben und Fortschritt verlassen dein Gerät nur, wenn du sie selbst weitergibst, zum
+        Beispiel als Bericht, Sicherung oder Einladung. Eine Cloud-Version gibt es nicht.
       </p>
 
       <h2>3. Aufruf dieser Webseite und Hosting</h2>
@@ -55,22 +55,54 @@ const PRIVACY_PDF = '/downloads/skill-lens-datenschutzerklaerung.pdf';
         (Artikel 6 Absatz 1 Buchstabe f DSGVO). Bei einer Übermittlung in die USA stützen wir uns auf die
         Standardvertragsklauseln der EU-Kommission.
       </p>
+      <p>
+        Auf der Startseite und der Download-Seite steht, wie oft die App geladen wurde. Dafür fragt dein Browser
+        die aktuelle Zahl bei GitHub ab (api.github.com). GitHub erhält dabei deine IP-Adresse. Die Zahl wird in
+        deinem Browser zwischengespeichert, bis du den Tab schließt. Auch die App-Dateien liegen bei GitHub.
+        Lädst du eine herunter, gilt dasselbe.
+      </p>
 
-      <h2>4. Kontaktformular</h2>
+      <h2>4. Kontaktformular und Feedback-Fenster</h2>
       <p>
         Wenn du unser Kontaktformular nutzt, verarbeiten wir deinen Namen, deine E-Mail-Adresse, deine
-        ausgewählte Rolle und deine Nachricht, um dir zu antworten. Das Formular wird technisch über den Dienst
+        ausgewählte Rolle und deine Nachricht, um dir zu antworten. Im Feedback-Fenster sind das deine Bewertung
+        und deine Nachricht, dazu Name und E-Mail-Adresse, wenn du sie angibst. Für eine Support-Anfrage brauchen
+        wir die E-Mail-Adresse. Beides wird technisch über den Dienst
         Formspree (Formspree Inc., USA) versendet. Rechtsgrundlage ist deine Einwilligung und die Bearbeitung
         deiner Anfrage (Artikel 6 Absatz 1 Buchstabe a und b DSGVO). Auch hier gelten für die Übermittlung in die
         USA die Standardvertragsklauseln. Du kannst uns jederzeit auch direkt per E-Mail schreiben.
       </p>
 
-      <h2>5. Die App: alles bleibt auf dem Gerät</h2>
+      <h2>5. Die App: gespeichert wird auf dem Gerät</h2>
       <p>
-        In der lokalen Version werden alle persönlichen Inhalte ausschließlich auf deinem Gerät gespeichert:
-        Profile und Namen, angelegte Aufgaben und Schritte, Fortschritt, Sticker sowie kurzzeitig die Kamerabilder
-        zur Erkennung. Es gibt für diese Inhalte keinen Server von uns. Die Bilder der Kamera werden nur im Moment
-        der Erkennung verarbeitet und nicht dauerhaft gespeichert oder verschickt.
+        Die App speichert alle persönlichen Inhalte auf deinem Gerät: Profile und Namen, angelegte Aufgaben und
+        Schritte, Vergleichsfotos, Hilfe-Videos und Sprachaufnahmen, Fortschritt und Sticker, das Tagebuch mit
+        seinen Fotos und die Telefonnummer für den Notfall. Es gibt für diese Inhalte keinen Server von uns.
+      </p>
+      <p>
+        Die Betreuer-PIN liegt nur als Prüfwert im geschützten Speicher des Betriebssystems. Dort liegen auch die
+        Namen der Personen, die Angaben für den Bericht und die Telefonnummer. Ist die Personenliste dafür zu groß,
+        legt die App sie im normalen App-Speicher ab. Aufgaben, Fortschritt, Tagebuch und Fotos liegen ohne
+        zusätzliche Verschlüsselung im eigenen Speicherbereich der App. Schütze das Gerät deshalb mit einer
+        Bildschirmsperre.
+      </p>
+      <p>
+        Beim Prüfen eines Schritts macht die Kamera ein Bild. Es wird auf dem Gerät verglichen und nicht
+        verschickt. Eine Kopie bleibt im Zwischenspeicher der App liegen. Die App löscht diese Kopien zurzeit
+        nicht selbst. Android räumt den Zwischenspeicher auf, wenn der Platz knapp wird. Du kannst ihn auch selbst
+        leeren, in den Einstellungen deines Geräts unter Apps, Skill-Lens, Speicher. Wähle dort nur den
+        Zwischenspeicher (Cache). „Daten löschen“ entfernt alles.
+      </p>
+      <p>
+        Erstellst du einen Bericht, eine Sicherung, eine Einladung oder ein Aufgaben-Paket und teilst die Datei,
+        entscheidest du, wer sie bekommt. Diese Dateien können Namen und Fortschritt enthalten und sind nicht
+        verschlüsselt. Für ihre Übertragung gelten die Regeln des Dienstes, den du dafür nutzt. Auch wenn du den
+        Notfallkontakt anrufst oder ihm eine SMS schickst, läuft das über die Telefon- oder SMS-App deines Geräts.
+      </p>
+      <p>
+        Zum Vorlesen nutzt die App die Sprachausgabe deines Geräts. Je nach Gerät und gewählter Stimme kann deren
+        Anbieter den vorgelesenen Text über das Internet verarbeiten. Darauf hat Skill-Lens keinen Einfluss. In den
+        Einstellungen des Geräts kannst du eine Stimme laden, die ohne Internet arbeitet.
       </p>
 
       <h2>6. Verbindungen ins Internet</h2>
@@ -83,14 +115,17 @@ const PRIVACY_PDF = '/downloads/skill-lens-datenschutzerklaerung.pdf';
         das Modell geladen wird. Inhalte wie Fotos oder Namen werden dabei nie übertragen.
       </p>
 
-      <h2>7. Absturzberichte</h2>
+      <h2>7. Fehlerberichte und technische Angaben</h2>
       <p>
         Damit wir Fehler beheben können, sendet die App automatisch technische Absturz- und Fehlerberichte über
-        den Dienst Sentry (Functional Software, Inc., USA). Bevor ein Bericht unser Gerät verlässt, entfernt die
-        App automatisch alles, was wie ein Name, eine Telefonnummer, eine E-Mail-Adresse, eine Betreuer-PIN oder
-        ein Dateipfad aussieht. Es wird keine Nutzerkennung übermittelt und es werden keine Inhalte wie Fotos,
-        Aufgaben oder Namen von Teilnehmenden verschickt, sondern nur technische Angaben zum Fehler selbst (z. B.
-        Programmzeile und Gerätetyp). Rechtsgrundlage ist unser berechtigtes Interesse an einer stabilen, sicheren
+        den Dienst Sentry (Functional Software, Inc., USA). Dazu kommen technische Angaben, wann die App genutzt
+        wird und ob sie dabei abstürzt, und bei einem Teil der Nutzungen Messwerte zur Geschwindigkeit. Bevor ein
+        Fehlerbericht dein Gerät verlässt, entfernt die App, was wie eine Telefonnummer, eine E-Mail-Adresse, eine
+        Betreuer-PIN oder ein Dateipfad aussieht. Namen kann dieser Filter nicht erkennen. Die App gibt Namen,
+        Fotos und Aufgaben deshalb nicht von sich aus an Sentry weiter, sondern nur Angaben zum Fehler selbst
+        (z. B. Programmzeile und Gerätetyp). Technisch bedingt sieht Sentry deine IP-Adresse und kann eine
+        zufällige Kennung der Installation verwenden. Rechtsgrundlage ist unser berechtigtes Interesse an einer
+        stabilen, sicheren
         App (Artikel 6 Absatz 1 Buchstabe f DSGVO). Bei einer Übermittlung in die USA stützen wir uns auf die
         Standardvertragsklauseln der EU-Kommission.
       </p>
@@ -99,7 +134,7 @@ const PRIVACY_PDF = '/downloads/skill-lens-datenschutzerklaerung.pdf';
       <p>
         Skill-Lens richtet sich an Menschen mit Lernschwierigkeiten. Allein die Nutzung kann daher einen Hinweis auf
         Gesundheit im Sinne von Artikel 9 DSGVO darstellen. Genau deshalb ist die App so gebaut, dass diese
-        sensiblen Informationen auf dem Gerät bleiben und nicht an uns übermittelt werden.
+        sensiblen Informationen auf dem Gerät bleiben. An uns gehen nur die technischen Angaben aus Abschnitt 7.
       </p>
 
       <h2>9. Rechtsgrundlagen im Überblick</h2>
@@ -111,7 +146,12 @@ const PRIVACY_PDF = '/downloads/skill-lens-datenschutzerklaerung.pdf';
 
       <h2>10. Speicherdauer</h2>
       <p>
-        Daten in der App bleiben so lange auf deinem Gerät, bis du sie löschst oder die App entfernst.
+        Daten in der App bleiben so lange auf deinem Gerät, bis du sie löschst oder die App entfernst. Löschst du
+        eine Person, werden ihr Fortschritt, ihre Sticker und ihr Tagebuch vom Gerät entfernt. Dateien, die du
+        geteilt hast, musst du dort löschen, wo sie angekommen sind. Ab Version 1.4.1 bleibt eine angefangene
+        Aufgabe höchstens 7 Tage als Entwurf erhalten, und die App löscht ihre eigenen Kopien von Berichten,
+        Sicherungen und Einladungen beim nächsten Start. Geht das Gerät verloren, sind die Daten weg, außer du
+        hast vorher eine Sicherung gemacht.
         Kontaktanfragen speichern wir nur so lange, wie es für die Bearbeitung und etwaige Rückfragen nötig ist.
       </p>
 
@@ -125,18 +165,18 @@ const PRIVACY_PDF = '/downloads/skill-lens-datenschutzerklaerung.pdf';
 
       <h2>12. Kinder</h2>
       <p>
-        Skill-Lens kann auch von jungen Menschen genutzt werden. Weil die Inhalte auf dem Gerät bleiben, werden
-        dabei keine personenbezogenen Daten von Kindern an uns übertragen. Die Einrichtung und Begleitung der App
+        Skill-Lens kann auch von jungen Menschen genutzt werden. Namen, Fotos und Aufgaben bleiben dabei auf dem
+        Gerät. Die technischen Angaben aus Abschnitt 7 fallen auch hier an. Die Einrichtung und Begleitung der App
         sollte durch Erwachsene erfolgen.
       </p>
 
       <h2>13. Berechtigungen der App</h2>
       <p>Die App bittet nur um Berechtigungen, die sie wirklich braucht:</p>
       <ul>
-        <li><strong>Kamera:</strong> für die Schritt-Erkennung während einer Aufgabe.</li>
-        <li><strong>Mikrofon:</strong> nur, wenn du die optionale Sprachsteuerung nutzt, um Aufgaben oder Schritte per Sprachbefehl zu bestätigen.</li>
-        <li><strong>Fotos/Galerie:</strong> nur, wenn du selbst ein Referenzfoto für eine eigene Aufgabe auswählst oder speicherst.</li>
-        <li><strong>Benachrichtigungen:</strong> nur, wenn du für eine Routine eine sanfte Erinnerung einrichtest.</li>
+        <li><strong>Kamera:</strong> für den Bildvergleich während einer Aufgabe, für Vergleichs- und Erinnerungsfotos und zum Scannen von QR-Codes.</li>
+        <li><strong>Mikrofon:</strong> nur, wenn Betreuende eine eigene Ansage für einen Schritt aufnehmen. Eine Sprachsteuerung gibt es nicht.</li>
+        <li><strong>Fotos/Galerie:</strong> nur, wenn du selbst ein Vergleichsfoto oder ein Hilfe-Video auswählst.</li>
+        <li><strong>Benachrichtigungen:</strong> nur, wenn du für einen Tagesplan eine Erinnerung einrichtest.</li>
       </ul>
       <p>
         Alle Berechtigungen werden erst abgefragt, wenn du die jeweilige Funktion zum ersten Mal nutzt. Du kannst
@@ -146,8 +186,8 @@ const PRIVACY_PDF = '/downloads/skill-lens-datenschutzerklaerung.pdf';
       <h2>14. Automatisierte Entscheidungsfindung</h2>
       <p>
         Es findet keine automatisierte Entscheidungsfindung oder ein Profiling im Sinne von Artikel 22 DSGVO statt.
-        Die Objekterkennung während einer Aufgabe läuft ausschließlich lokal auf deinem Gerät und hat keine
-        rechtliche oder ähnlich bedeutsame Wirkung für dich.
+        Der Bildvergleich während einer Aufgabe läuft auf deinem Gerät. Er ist eine Hilfe beim Üben und kein
+        Nachweis, ob jemand etwas kann.
       </p>
 
       <h2>15. Änderungen</h2>
@@ -156,7 +196,7 @@ const PRIVACY_PDF = '/downloads/skill-lens-datenschutzerklaerung.pdf';
         ändern.
       </p>
 
-      <p class="mt-8 text-base text-muted">Stand: August 2026</p>
+      <p class="mt-8 text-base text-muted">Stand: Dezember 2026</p>
     </div>
   </section>
 </Base>
