@@ -4,19 +4,19 @@ type IconName = Parameters<typeof Icon>[0]['name'];
 
 export const steps: { n: string; icon: IconName; title: string; text: string }[] = [
   { n: '1', icon: 'tap', title: 'Aufgabe wählen', text: 'Große Kacheln mit Bild und Name. Zum Beispiel Hände waschen oder Tisch decken.' },
-  { n: '2', icon: 'camera', title: 'Schritt für Schritt', text: 'Die App sagt und zeigt, was zu tun ist. Die Kamera schaut mit und prüft jeden Schritt.' },
+  { n: '2', icon: 'camera', title: 'Schritt für Schritt', text: 'Die App sagt und zeigt, was zu tun ist. Auf Knopfdruck vergleicht die App das Kamerabild mit einem Foto.' },
   { n: '3', icon: 'star', title: 'Geschafft und gelobt', text: 'Nach jedem Schritt gibt es Lob. Am Ende gibt es einen Sticker zum Sammeln.' },
 ];
 
 export const detectFlow: { icon: IconName; title: string; text: string; tone: 'brand' | 'grass' | 'sun' }[] = [
-  { icon: 'detect', title: 'Kamera schaut hin', text: 'Die Kamera sucht den Gegenstand für diesen Schritt.', tone: 'brand' },
-  { icon: 'lens', title: 'Gegenstand erkannt', text: 'Zum Beispiel die Seife. Die App führt ruhig weiter.', tone: 'grass' },
+  { icon: 'detect', title: 'Jetzt prüfen', text: 'Du tippst auf „Jetzt prüfen“. Die App vergleicht das Kamerabild mit einem Foto, das Betreuende vorher gemacht haben.', tone: 'brand' },
+  { icon: 'lens', title: 'Das Bild passt', text: 'Sieht es ähnlich aus, geht es ruhig weiter. Die App kann sich dabei irren.', tone: 'grass' },
   { icon: 'star', title: 'Geschafft', text: 'Es gibt Lob und einen Sticker. Ohne Druck, ohne Vergleich.', tone: 'sun' },
 ];
 
 export const features: { icon: IconName; title: string; text: string }[] = [
-  { icon: 'camera', title: 'Kamera-Hilfe', text: 'Objekterkennung direkt auf dem Gerät bestätigt jeden Schritt im echten Moment. Keine passive Checkliste.' },
-  { icon: 'voice', title: 'Leichte Sprache und Vorlesen', text: 'Nach Regeln der Leichten Sprache geschrieben, aber noch nicht von einer Prüfgruppe geprüft. Jeder Schritt wird vorgelesen, Stimme und Tempo lassen sich einstellen.' },
+  { icon: 'camera', title: 'Kamera-Hilfe', text: 'Die App vergleicht das Kamerabild direkt auf dem Gerät mit einem Foto. Das ist eine Hilfe und kein Nachweis.' },
+  { icon: 'voice', title: 'Leichte Sprache und Vorlesen', text: 'In einfachen Worten geschrieben. Eine Prüfgruppe hat die Texte noch nicht geprüft. Jeder Schritt wird vorgelesen, Stimme und Tempo lassen sich einstellen.' },
   { icon: 'steps', title: 'Schritt für Schritt', text: 'Ruhige Führung mit Overlay und sanften Hinweisen statt Fehlermeldungen.' },
   { icon: 'star', title: 'Sticker ohne Wettbewerb', text: 'Belohnung nur für dich, ohne Vergleich mit anderen.' },
   { icon: 'people', title: 'Mehrere Personen, ein Gerät', text: 'Eigene Profile mit eigenem Fortschritt, Stickern und Berichten. Ideal für ein gemeinsames Tablet.' },

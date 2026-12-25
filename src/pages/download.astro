@@ -37,7 +37,7 @@ const profiles = [
   {
     icon: 'routine' as const,
     title: 'Werkstatt',
-    text: 'Für Werkstätten und Gruppenangebote: alle Gruppen-Werkzeuge, dazu die Tagesleistung statt der Wochen-Lernkurve. Der Belohnungs-Ton ist aus und lässt sich jederzeit anschalten.',
+    text: 'Für Werkstätten und Gruppenangebote: alle Gruppen-Werkzeuge, dazu die Tagesleistung ganz oben im Bericht. Der Belohnungs-Ton ist aus und lässt sich jederzeit anschalten.',
     buttonLabel: 'Werkstattversion',
     file: 'skill-lens-werkstatt.apk',
     sha256: release.sha256.werkstatt,
@@ -46,7 +46,7 @@ const profiles = [
   {
     icon: 'heart' as const,
     title: 'Privat & Familie',
-    text: 'Für zu Hause: ein ruhiger Wochenrückblick statt Nachweis-Auswertung, ohne die Werkzeuge für viele Teilnehmende. Der Belohnungs-Ton ist gleich an.',
+    text: 'Für zu Hause: ein ruhiger Wochenrückblick, ohne die Werkzeuge für viele Teilnehmende. Der Belohnungs-Ton ist gleich an.',
     buttonLabel: 'Privatversion',
     file: 'skill-lens-private.apk',
     sha256: release.sha256.private,
@@ -73,18 +73,18 @@ const steps = [
   {
     icon: 'star' as const,
     title: 'Loslegen',
-    text: 'Öffne Skill-Lens auf dem Startbildschirm. Bevor es losgeht, macht eine Begleitperson ein paar Fotos, zum Beispiel von der Seife und vom Teller. Wie das geht, steht in der Anleitung.',
+    text: 'Öffne Skill-Lens auf dem Startbildschirm. Bevor es losgeht, macht eine Begleitperson ein paar Fotos, zum Beispiel von der Seife und vom Teller. Dafür stellt sie die Rolle auf „Betreuer“, legt eine PIN fest und tippt auf „Einrichten“.',
   },
 ];
 
 const faqs = [
   {
     q: 'Ich habe Skill-Lens schon. Wie komme ich zur neuen Version?',
-    a: 'Mach zuerst in der App unter „Sicherung“ eine Sicherung. Fotos sind darin nicht enthalten. Installiere dann dieselbe Version wie bisher, also Schule, Werkstatt oder Privat, einfach über die alte. Lösche die alte App vorher nicht, sonst sind Aufgaben, Fotos und Fortschritt weg.',
+    a: 'Stell zuerst in der App die Rolle auf „Betreuer“ und mach unter „Sicherung“ eine Sicherung. Fotos, Videos und Sprachaufnahmen sind darin nicht enthalten. Installiere dann dieselbe Version wie bisher, also Schule, Werkstatt oder Privat, einfach über die alte. Lösche die alte App vorher nicht, sonst sind Aufgaben, Fotos und Fortschritt weg.',
   },
   {
     q: 'Warum kommt Skill-Lens nicht aus dem Play Store?',
-    a: 'Ganz ehrlich: der Play Store kostet Gebühren und verlangt einiges an Bürokratie für ein Ein-Personen-Herzensprojekt. Dafür fehlt hier die Prüfung, die Google im Play Store macht. Lade die App deshalb nur über diese Seite.',
+    a: 'Ganz ehrlich: Der Play Store kostet Gebühren und verlangt einiges an Bürokratie für ein Ein-Personen-Herzensprojekt. Dafür fehlt hier die Prüfung, die Google im Play Store macht. Lade die App deshalb nur über diese Seite.',
   },
   {
     q: 'Ist die Warnmeldung beim Installieren gefährlich?',
@@ -92,7 +92,7 @@ const faqs = [
   },
   {
     q: 'Was passiert mit meinen Daten und Fotos?',
-    a: 'Nichts, was du nicht willst. Fotos, Namen und Fortschritt bleiben auf dem Gerät, bis du sie selbst teilst. Bei einem Fehler sendet die App technische Angaben ohne Fotos und Aufgaben. Mehr dazu in der Datenschutzerklärung.',
+    a: 'Nichts, was du nicht willst. Fotos, Namen und Fortschritt bleiben auf dem Gerät, bis du sie selbst teilst. Fehlerberichte verschickt die Version 1.4.0 nicht. Mehr dazu in der Datenschutzerklärung.',
   },
   {
     q: 'Und wenn beim Installieren trotzdem etwas hakt?',
@@ -154,6 +154,7 @@ const faqs = [
       <div class="flex-1">
         <h2 class="text-xl">Lieber alles noch einmal in Ruhe nachlesen?</h2>
         <p class="mt-1 text-lg text-muted">Ersteinrichtung, die erste Aufgabe und der Betreuer-Bereich. Als kurze PDF-Anleitung zum Anschauen oder Herunterladen.</p>
+        <p class="mt-2 text-base text-muted">Die Anleitung ist vom August 2026. Neu ist: Betreuende machen zuerst unter „Einrichten“ die Fotos. Dafür brauchen sie eine PIN. Bei jedem Schritt tippt man auf „Jetzt prüfen“.</p>
       </div>
       <button type="button" class="btn btn-primary" data-open-guide>
         <Icon name="report" class="h-5 w-5" /> Anleitung ansehen

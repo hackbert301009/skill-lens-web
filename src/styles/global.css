@@ -167,5 +167,9 @@
   main header > div { padding: 0 0 1rem !important; text-align: left !important; }
   .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   h2, h3 { break-after: avoid; }
+  /* WebKit beachtet break-after nicht. Der unsichtbare Anhang haelt Platz fuer die ersten Zeilen darunter frei. */
+  .prose h2 { break-inside: avoid; }
+  .prose h2::after { content: ''; display: block; height: 5rem; margin-bottom: -5rem; }
+  .prose p, .prose li { line-height: 1.5; }
   main section { padding: 0 !important; max-width: none !important; }
 }
