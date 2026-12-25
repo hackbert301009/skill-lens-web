@@ -56,7 +56,9 @@ const og = new URL('/og.png', Astro.site).href;
         }
         const io = new IntersectionObserver(
           (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } }),
-          { threshold: 0.1, rootMargin: '0px 0px -8% 0px' },
+          // Kein Anteil als Schwelle: ein langer Text ist höher als zehn Handy-
+          // Bildschirme und käme nie auf 10 Prozent, er bliebe unsichtbar.
+          { threshold: 0, rootMargin: '0px 0px -8% 0px' },
         );
         els.forEach((el) => io.observe(el));
       };
