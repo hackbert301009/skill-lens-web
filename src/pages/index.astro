@@ -178,8 +178,8 @@ const homeFeatures = features.slice(0, 6);
   <section class="border-y border-line bg-surface">
     <div class="mx-auto max-w-5xl px-5 py-16">
       <div class="reveal mb-10 text-center">
-        <p class="eyebrow mb-3 justify-center"><Icon name="heart" class="h-5 w-5" /> Kein Gewinn, in keiner Version</p>
-        <h2 class="text-3xl sm:text-4xl">Zwei Editionen, beide fair</h2>
+        <p class="eyebrow mb-3 justify-center"><Icon name="heart" class="h-5 w-5" /> Kostenlos, ohne Gewinn</p>
+        <h2 class="text-3xl sm:text-4xl">Was es heute gibt, und was nicht</h2>
       </div>
       <div class="grid gap-6 md:grid-cols-2">
         {editions.map((e) => (
@@ -192,7 +192,7 @@ const homeFeatures = features.slice(0, 6);
             <p class="mt-2 text-lg text-muted">{e.lead}</p>
             <ul class="mt-5 space-y-2.5">
               {e.items.map((i) => (
-                <li class="flex items-start gap-2.5 text-lg"><Icon name="check" class="mt-1 h-5 w-5 shrink-0 text-grass" /> {i}</li>
+                <li class="flex items-start gap-2.5 text-lg"><Icon name={e.tone === 'brand' ? 'puzzleFree' : 'check'} class={`mt-1 h-5 w-5 shrink-0 ${e.tone === 'brand' ? 'text-muted' : 'text-grass'}`} /> {i}</li>
               ))}
             </ul>
             <p class="mt-5 border-t border-line pt-4 text-base text-muted">{e.note}</p>
@@ -200,7 +200,7 @@ const homeFeatures = features.slice(0, 6);
         ))}
       </div>
       <p class="reveal mx-auto mt-8 max-w-2xl text-center text-lg text-muted">
-        <span class="text-xl">💛</span> Die Cloud-Version gibt es nur, weil ein Server nun einmal Geld kostet. Kein Cent davon ist Gewinn.
+        <span class="text-xl" aria-hidden="true">💛</span> Laden kannst du heute nur die lokale Version. Sie kostet nichts.
       </p>
     </div>
   </section>
