@@ -62,7 +62,7 @@ const stories: Story[] = [
     <p id="stories-status" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 
     <button type="button" class="sl-stories-nav sl-stories-prev" data-dir="-1" aria-label="Vorheriges Beispiel">
-      <Icon name="arrow" class="h-5 w-5 sl-stories-nav-icon-prev" />
+      <Icon name="arrow" class="h-5 w-5 rotate-180" />
     </button>
 
     <div class="sl-stories-clip">
@@ -252,7 +252,11 @@ const stories: Story[] = [
     box-shadow: var(--shadow-lift);
     transform: translateY(-1px);
   }
-  .sl-stories-nav-icon-prev { transform: rotate(180deg); }
+  /* Am Handy nehmen die Pfeile neben der Karte zu viel Platz weg: darunter setzen. */
+  @media (max-width: 560px) {
+    .sl-stories-viewport { flex-wrap: wrap; justify-content: center; }
+    .sl-stories-clip { flex: 1 0 100%; order: -1; }
+  }
 
   .sl-stories-dots {
     display: flex;

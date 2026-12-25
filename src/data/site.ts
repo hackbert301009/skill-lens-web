@@ -40,10 +40,10 @@ export const editions = [
     price: '0 €',
     tag: 'Gratis, für immer',
     tone: 'grass' as const,
-    lead: 'Alles bleibt auf dem Gerät. Komplett privat, ohne Konto.',
+    lead: 'Aufgaben, Fotos und Namen bleiben auf dem Gerät. Ohne Konto.',
     items: [
       'Alle Kernfunktionen: Kamera-Hilfe, Leichte Sprache, Vorlesen, Berichte',
-      'Läuft offline, Daten nur auf dem Gerät',
+      'Üben ohne Internet',
       'Aufgaben teilen von Hand per QR oder Datei',
     ],
     note: 'Kein automatischer Abgleich zwischen Geräten. Berichte je Gerät getrennt.',
