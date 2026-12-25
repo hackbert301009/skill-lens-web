@@ -29,19 +29,19 @@ const channels = [
           <label class="block">
             <span class="mb-2 block font-semibold text-ink">Dein Name</span>
             <input type="text" name="name" required autocomplete="name"
-              class="w-full rounded-2xl border-2 border-line bg-paper px-4 py-3 text-lg text-ink outline-none transition focus:border-brand" />
+              class="w-full rounded-2xl border-2 border-[#7b83a3] bg-paper px-4 py-3 text-lg text-ink transition focus:border-brand" />
           </label>
           <label class="block">
             <span class="mb-2 block font-semibold text-ink">Deine E-Mail</span>
             <input type="email" name="email" required autocomplete="email"
-              class="w-full rounded-2xl border-2 border-line bg-paper px-4 py-3 text-lg text-ink outline-none transition focus:border-brand" />
+              class="w-full rounded-2xl border-2 border-[#7b83a3] bg-paper px-4 py-3 text-lg text-ink transition focus:border-brand" />
           </label>
         </div>
 
         <label class="mt-5 block">
           <span class="mb-2 block font-semibold text-ink">Ich schreibe als</span>
           <select name="rolle"
-            class="w-full rounded-2xl border-2 border-line bg-paper px-4 py-3 text-lg text-ink outline-none transition focus:border-brand">
+            class="w-full rounded-2xl border-2 border-[#7b83a3] bg-paper px-4 py-3 text-lg text-ink transition focus:border-brand">
             <option>Angehörige oder Angehöriger</option>
             <option>Betreuungskraft</option>
             <option>Einrichtung oder Werkstatt</option>
@@ -53,7 +53,7 @@ const channels = [
         <label class="mt-5 block">
           <span class="mb-2 block font-semibold text-ink">Deine Nachricht</span>
           <textarea name="message" required rows="6"
-            class="w-full rounded-2xl border-2 border-line bg-paper px-4 py-3 text-lg text-ink outline-none transition focus:border-brand"></textarea>
+            class="w-full rounded-2xl border-2 border-[#7b83a3] bg-paper px-4 py-3 text-lg text-ink transition focus:border-brand"></textarea>
         </label>
 
         <div class="mt-6 flex flex-wrap items-center gap-4">
@@ -114,15 +114,16 @@ const channels = [
         status.textContent = 'Danke! Deine Nachricht ist angekommen.';
         status.style.color = 'var(--color-grass)';
       } else {
-        const data = await res.json().catch(() => ({}));
-        status.textContent = data?.errors?.[0]?.message || 'Das hat leider nicht geklappt. Schreib uns bitte per E-Mail.';
+        status.textContent = 'Das hat leider nicht geklappt. Schreib uns bitte an Heruth@eyespec-faw.de.';
         status.style.color = 'var(--color-coral-ink)';
       }
     } catch {
-      status.textContent = 'Das hat leider nicht geklappt. Schreib uns bitte per E-Mail.';
+      status.textContent = 'Das hat leider nicht geklappt. Schreib uns bitte an Heruth@eyespec-faw.de.';
       status.style.color = 'var(--color-coral-ink)';
     } finally {
       btn.disabled = false;
+      // Der gesperrte Knopf hat den Fokus verloren.
+      if (document.activeElement === document.body) btn.focus({ preventScroll: true });
     }
   });
 </script>

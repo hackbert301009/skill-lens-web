@@ -47,10 +47,10 @@ const cols = [
       cols.map((c) => (
         <nav aria-label={c.title}>
           <h2 class="mb-3 font-display text-sm font-bold uppercase tracking-wide text-faint">{c.title}</h2>
-          <ul class="space-y-2">
+          <ul>
             {c.links.map((l) => (
               <li>
-                <a href={l.href} class="text-ink no-underline hover:text-brand-600 hover:underline">{l.label}</a>
+                <a href={l.href} class="inline-block py-2 text-ink no-underline hover:text-brand-600 hover:underline">{l.label}</a>
               </li>
             ))}
           </ul>
@@ -60,7 +60,7 @@ const cols = [
   </div>
 
   <div class="border-t border-line">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-6 text-sm text-muted sm:flex-row">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 pt-6 pb-20 text-sm text-muted sm:flex-row">
       <p>
         Ein Projekt von <a href="https://hackbert.org" class="font-semibold text-brand-600">Albert Heruth</a>.
       </p>

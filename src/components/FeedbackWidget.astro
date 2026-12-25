@@ -48,11 +48,11 @@ const ratingCaptions: Record<string, string> = {
     <p class="mt-1 text-base text-muted">Ein echter Mensch liest jede Nachricht. Versprochen.</p>
   </div>
 
-  <div class="fw-tabs" role="tablist" aria-label="Was möchtest du tun">
-    <button type="button" class="fw-tab is-active" role="tab" aria-selected="true" data-mode="bewertung">
+  <div class="fw-tabs" role="group" aria-label="Was möchtest du tun">
+    <button type="button" class="fw-tab is-active" aria-pressed="true" data-mode="bewertung">
       <Icon name="star" class="h-5 w-5" /> Bewertung
     </button>
-    <button type="button" class="fw-tab" role="tab" aria-selected="false" data-mode="support">
+    <button type="button" class="fw-tab" aria-pressed="false" data-mode="support">
       <Icon name="heart" class="h-5 w-5" /> Support / Beschwerde
     </button>
   </div>
@@ -65,13 +65,12 @@ const ratingCaptions: Record<string, string> = {
 
     <div id="fw-stars-block" class="fw-stars-block">
       <span class="mb-2 block font-semibold text-ink">Wie gefällt dir Skill-Lens?</span>
-      <div class="fw-stars" role="radiogroup" aria-label="Bewertung in Sternen">
+      <div class="fw-stars" role="group" aria-label="Bewertung in Sternen">
         {[1, 2, 3, 4, 5].map((n) => (
           <button
             type="button"
             class="fw-star"
-            role="radio"
-            aria-checked="false"
+            aria-pressed="false"
             aria-label={`${n} von 5 Sternen`}
             data-star={n}
           >
@@ -89,19 +88,19 @@ const ratingCaptions: Record<string, string> = {
         id="fw-message"
         rows="4"
         placeholder="Was hat dir gefallen, was hat gefehlt?"
-        class="w-full rounded-2xl border-2 border-line bg-paper px-4 py-3 text-lg text-ink outline-none transition focus:border-brand"></textarea>
+        class="w-full rounded-2xl border-2 border-[#7b83a3] bg-paper px-4 py-3 text-lg text-ink transition focus:border-brand"></textarea>
     </label>
 
     <div class="mt-5 grid gap-5 sm:grid-cols-2">
       <label class="block">
         <span class="mb-2 block font-semibold text-ink">Dein Name (freiwillig)</span>
         <input type="text" name="Name" autocomplete="name"
-          class="w-full rounded-2xl border-2 border-line bg-paper px-4 py-3 text-lg text-ink outline-none transition focus:border-brand" />
+          class="w-full rounded-2xl border-2 border-[#7b83a3] bg-paper px-4 py-3 text-lg text-ink transition focus:border-brand" />
       </label>
       <label class="block">
         <span id="fw-email-label" class="mb-2 block font-semibold text-ink">E-Mail (freiwillig)</span>
         <input type="email" name="E-Mail" id="fw-email" autocomplete="email"
-          class="w-full rounded-2xl border-2 border-line bg-paper px-4 py-3 text-lg text-ink outline-none transition focus:border-brand" />
+          class="w-full rounded-2xl border-2 border-[#7b83a3] bg-paper px-4 py-3 text-lg text-ink transition focus:border-brand" />
       </label>
     </div>
     <p id="fw-email-hint" class="mt-2 text-sm text-muted">Nur nötig, wenn du eine Antwort möchtest.</p>
@@ -141,22 +140,26 @@ const ratingCaptions: Record<string, string> = {
   const status = document.getElementById('fw-status');
   const form = document.getElementById('fw-form');
   let lastFocused = null;
+  let unread = false; // Ergebnis kam an, als das Fenster zu war
 
   function setRating(n) {
-    ratingInput.value = String(n);
+    // 0 heisst: noch nichts gewaehlt. Dann darf auch nichts verschickt werden.
+    ratingInput.value = n ? String(n) : '';
     stars.forEach((s) => {
       const val = Number(s.dataset.star);
       s.classList.toggle('is-filled', val <= n);
-      s.setAttribute('aria-checked', val === n ? 'true' : 'false');
+      s.setAttribute('aria-pressed', String(val === n));
     });
-    starCaption.textContent = ratingCaptions[String(n)] || '';
+    starCaption.textContent = ratingCaptions[String(n)] || 'Tipp auf einen Stern.';
   }
 
   function setMode(mode) {
+    if (!submitBtn.disabled && !unread) status.textContent = '';
+    unread = false;
     tabs.forEach((t) => {
       const active = t.dataset.mode === mode;
       t.classList.toggle('is-active', active);
-      t.setAttribute('aria-selected', String(active));
+      t.setAttribute('aria-pressed', String(active));
     });
     if (mode === 'support') {
       starsBlock.hidden = true;
@@ -242,17 +245,18 @@ const ratingCaptions: Record<string, string> = {
         status.style.color = 'var(--color-grass)';
         form.reset();
         setRating(0);
-        setTimeout(closeModal, 1600);
       } else {
-        const data = await res.json().catch(() => ({}));
-        status.textContent = data?.errors?.[0]?.message || 'Das hat leider nicht geklappt. Schreib uns bitte per E-Mail.';
+        status.textContent = 'Das hat leider nicht geklappt. Schreib uns bitte an Heruth@eyespec-faw.de.';
         status.style.color = 'var(--color-coral-ink)';
       }
     } catch {
-      status.textContent = 'Das hat leider nicht geklappt. Schreib uns bitte per E-Mail.';
+      status.textContent = 'Das hat leider nicht geklappt. Schreib uns bitte an Heruth@eyespec-faw.de.';
       status.style.color = 'var(--color-coral-ink)';
     } finally {
       submitBtn.disabled = false;
+      if (dialog.hidden) unread = true;
+      // Der gesperrte Knopf hat den Fokus verloren.
+      else if (document.activeElement === document.body) submitBtn.focus({ preventScroll: true });
     }
   });
 </script>
@@ -286,6 +290,7 @@ const ratingCaptions: Record<string, string> = {
     transform: translate(-50%, -50%);
     width: min(34rem, calc(100vw - 2rem));
     max-height: calc(100vh - 3rem);
+    max-height: calc(100dvh - 3rem);
     overflow-y: auto;
     background: var(--color-surface);
     border-radius: var(--radius-lg);
@@ -296,14 +301,17 @@ const ratingCaptions: Record<string, string> = {
     .fw-dialog { padding: 1.25rem; }
   }
 
+  /* Bleibt beim Scrollen stehen, sonst kommt man am Handy nicht mehr heraus. */
   .fw-close {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: -0.75rem -0.75rem -2rem auto;
     display: grid;
     place-items: center;
-    height: 2.5rem;
-    width: 2.5rem;
+    height: 2.75rem;
+    width: 2.75rem;
+    background: var(--color-surface);
     border-radius: 999px;
     color: var(--color-muted);
     transition: background-color 0.15s;
@@ -336,14 +344,19 @@ const ratingCaptions: Record<string, string> = {
   }
   .fw-tab.is-active { background: var(--color-surface); color: var(--color-brand-600); box-shadow: var(--shadow-soft); }
 
+  @media (max-width: 400px) {
+    .fw-tabs { flex-direction: column; border-radius: 1.25rem; }
+  }
+
   .fw-stars-block { margin-top: 1.5rem; }
   .fw-stars { display: flex; gap: 0.35rem; }
   .fw-star {
-    color: var(--color-line-strong);
+    color: #7b83a3;
     transition: transform 0.15s var(--ease), color 0.15s;
   }
-  .fw-star:hover { color: var(--color-sun); transform: scale(1.15); }
-  .fw-star.is-filled { color: var(--color-sun); }
+  .fw-star:hover { color: var(--color-coral-ink); transform: scale(1.15); }
+  .fw-star.is-filled { color: var(--color-coral-ink); }
+  .fw-star.is-filled :global(svg) { fill: currentColor; }
 
   form#fw-form { margin-top: 0.25rem; }
 </style>

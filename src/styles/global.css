@@ -68,6 +68,7 @@
     letter-spacing: -0.01em;
     color: var(--color-ink);
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
 
   a { color: var(--color-brand-600); text-underline-offset: 3px; }
@@ -82,6 +83,13 @@
     border-radius: 6px;
   }
   :focus:not(:focus-visible) { outline: none; }
+
+  /* Platz fuer den klebenden Seitenkopf. Nicht als scroll-padding auf html:
+     das gaelte auch fuer Links im Kopf selbst, die Seite spraenge dann hoch. */
+  #main,
+  :is(main, footer) :is(a, button, input, select, textarea, summary, video, [id]) { scroll-margin-top: 6.5rem; }
+
+  ::placeholder { color: var(--color-muted); opacity: 1; }
 
   ::selection { background: color-mix(in oklab, var(--color-brand) 22%, transparent); }
 
@@ -120,6 +128,9 @@
   .btn-primary:hover { background: #3450d4; text-decoration: none; box-shadow: var(--shadow-lift); }
   .btn-secondary { background: var(--color-surface); color: var(--color-ink); border-color: var(--color-line-strong); }
   .btn-secondary:hover { border-color: var(--color-brand); color: var(--color-brand-600); text-decoration: none; }
+
+  /* Der blaue Fokusrahmen waere auf Blau unsichtbar */
+  .bg-brand :focus-visible { outline-color: #fff; }
 
   .card {
     background: var(--color-surface);

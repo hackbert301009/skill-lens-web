@@ -96,6 +96,7 @@ const GUIDE_PDF = '/downloads/skill-lens-erste-schritte.pdf';
     transform: translate(-50%, -50%);
     width: min(40rem, calc(100vw - 2rem));
     max-height: calc(100vh - 3rem);
+    max-height: calc(100dvh - 3rem);
     overflow-y: auto;
     background: var(--color-surface);
     border-radius: var(--radius-lg);
@@ -106,14 +107,17 @@ const GUIDE_PDF = '/downloads/skill-lens-erste-schritte.pdf';
     .gm-dialog { padding: 1.25rem; }
   }
 
+  /* Bleibt beim Scrollen stehen, sonst kommt man am Handy nicht mehr heraus. */
   .gm-close {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: -0.75rem -0.75rem -2rem auto;
     display: grid;
     place-items: center;
-    height: 2.5rem;
-    width: 2.5rem;
+    height: 2.75rem;
+    width: 2.75rem;
+    background: var(--color-surface);
     border-radius: 999px;
     color: var(--color-muted);
     transition: background-color 0.15s;
