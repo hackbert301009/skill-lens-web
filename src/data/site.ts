@@ -16,7 +16,7 @@ export const detectFlow: { icon: IconName; title: string; text: string; tone: 'b
 
 export const features: { icon: IconName; title: string; text: string }[] = [
   { icon: 'camera', title: 'Kamera-Hilfe', text: 'Objekterkennung direkt auf dem Gerät bestätigt jeden Schritt im echten Moment. Keine passive Checkliste.' },
-  { icon: 'voice', title: 'Leichte Sprache und Vorlesen', text: 'Jede Anweisung in einfacher Sprache, laut vorgelesen. Stimme und Tempo lassen sich einstellen.' },
+  { icon: 'voice', title: 'Leichte Sprache und Vorlesen', text: 'Nach Regeln der Leichten Sprache geschrieben, aber noch nicht von einer Prüfgruppe geprüft. Jeder Schritt wird vorgelesen, Stimme und Tempo lassen sich einstellen.' },
   { icon: 'steps', title: 'Schritt für Schritt', text: 'Ruhige Führung mit Overlay und sanften Hinweisen statt Fehlermeldungen.' },
   { icon: 'star', title: 'Sticker ohne Wettbewerb', text: 'Belohnung nur für dich, ohne Vergleich mit anderen.' },
   { icon: 'people', title: 'Mehrere Personen, ein Gerät', text: 'Eigene Profile mit eigenem Fortschritt, Stickern und Berichten. Ideal für ein gemeinsames Tablet.' },
