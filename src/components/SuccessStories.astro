@@ -1,6 +1,6 @@
 ---
 // Karussell mit illustrativen Anwendungsbeispielen (kein Kunden-Feedback -
-// Skill-Lens ist in der Pilotphase). Bewusst als Vorher/Nachher-Szenario und
+// Skill-Lens ist in der Pilotphase). Bewusst als Ausgangslage und Funktion der App und
 // nicht als zitiertes Testimonial mit Name/Sternebewertung formuliert, damit
 // nichts als echte Kundenstimme missverstanden werden kann.
 import Icon from './Icon.astro';
@@ -18,44 +18,44 @@ const stories: Story[] = [
     emoji: '🧼',
     context: 'Zuhause, mit der Familie',
     task: 'Hände waschen',
-    before: 'Brauchte bei jedem einzelnen Schritt eine Erinnerung.',
-    after: 'Wäscht sich die Hände inzwischen allein — Schritt für Schritt von der App begleitet.',
+    before: 'Jemand braucht bei jedem Schritt eine Erinnerung.',
+    after: 'Die App sagt jeden Schritt einzeln an. Die Person bestätigt ihn selbst.',
   },
   {
     emoji: '🍽️',
     context: 'In der Wohngruppe',
     task: 'Tisch decken',
-    before: 'Wusste oft nicht, wo Teller und Besteck hingehören.',
-    after: 'Deckt den Tisch inzwischen selbstständig, bevor alle gemeinsam essen.',
+    before: 'Jemand ist unsicher, wo Teller und Besteck hingehören.',
+    after: 'Die App nennt nacheinander Teller, Gabel und Glas und sagt, wohin sie kommen.',
   },
   {
     emoji: '☕',
     context: 'Zuhause, mit der Familie',
     task: 'Kaffee machen',
-    before: 'Traute sich nicht an die Kaffeemaschine heran.',
-    after: 'Macht mittlerweile jeden Morgen selbst einen Kaffee — mit sichtbarem Stolz.',
+    before: 'Jemand traut sich allein nicht an die Kaffeemaschine.',
+    after: 'Die App führt durch drei kleine Schritte. Bei heißen Getränken bleibt jemand dabei.',
   },
   {
     emoji: '🧺',
     context: 'In der Werkstatt',
     task: 'Eigene Aufgabe: Wäsche sortieren',
-    before: 'Musste bei jedem Sortierschritt begleitet werden.',
-    after: 'Sortiert die Wäsche jetzt im eigenen Tempo — als selbst angelegte Aufgabe mit Referenzfoto.',
+    before: 'Für diese Arbeit gibt es in der App noch keine Aufgabe.',
+    after: 'Die Fachkraft legt sie selbst an, mit eigenen Schritten und eigenen Fotos.',
   },
   {
     emoji: '🗓️',
     context: 'In der Wohngruppe',
     task: 'Morgenroutine',
-    before: 'Brauchte am Morgen volle Unterstützung, um überhaupt loszulegen.',
-    after: 'Geht die Morgenroutine inzwischen eigenständig durch — die App erinnert sanft zur richtigen Zeit.',
+    before: 'Am Morgen ist der Anfang schwer.',
+    after: 'Ein Tagesplan reiht mehrere Aufgaben aneinander. Auf Wunsch erinnert die App zur gewählten Uhrzeit.',
   },
 ];
 ---
 
 <section id="stories" class="sl-stories card reveal" aria-labelledby="sl-stories-heading">
   <div class="sl-stories-head">
-    <h2 id="sl-stories-heading" class="sl-stories-title">So könnte der Alltag mit Skill-Lens aussehen</h2>
-    <p class="sl-stories-caption">Beispielhafte Anwendungsfälle, keine echten Kundenstimmen — Skill-Lens startet gerade in die Pilotphase.</p>
+    <h2 id="sl-stories-heading" class="sl-stories-title">Fünf ausgedachte Beispiele</h2>
+    <p class="sl-stories-caption">Diese Situationen sind erfunden. Es sind keine Berichte von echten Personen. Sie zeigen, wofür die App gedacht ist, und nicht, was sie nachweislich bewirkt.</p>
   </div>
 
   <div class="sl-stories-viewport">
@@ -74,11 +74,11 @@ const stories: Story[] = [
             <p class="sl-stories-context">{s.context}</p>
             <h3 class="sl-stories-task">{s.task}</h3>
             <div class="sl-stories-row sl-stories-before">
-              <span class="sl-stories-tag">Vorher</span>
+              <span class="sl-stories-tag">Ausgangslage</span>
               <p>{s.before}</p>
             </div>
             <div class="sl-stories-row sl-stories-after">
-              <span class="sl-stories-tag sl-stories-tag--after"><Icon name="check" class="h-4 w-4" /> Nachher</span>
+              <span class="sl-stories-tag sl-stories-tag--after"><Icon name="check" class="h-4 w-4" /> Das macht die App</span>
               <p>{s.after}</p>
             </div>
           </article>
@@ -186,7 +186,7 @@ const stories: Story[] = [
     font-size: 1.5rem;
     color: var(--color-ink);
   }
-  .sl-stories-caption { margin-top: 0.5rem; font-size: 0.85rem; color: var(--color-muted); font-style: italic; }
+  .sl-stories-caption { margin-top: 0.5rem; font-size: 1rem; color: var(--color-muted); }
 
   .sl-stories-viewport {
     position: relative;
