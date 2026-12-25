@@ -115,11 +115,11 @@ const channels = [
         status.style.color = 'var(--color-grass)';
       } else {
         const data = await res.json().catch(() => ({}));
-        status.textContent = data?.errors?.[0]?.message || 'Etwas ist schiefgelaufen. Bitte per E-Mail melden.';
+        status.textContent = data?.errors?.[0]?.message || 'Das hat leider nicht geklappt. Schreib uns bitte per E-Mail.';
         status.style.color = 'var(--color-coral-ink)';
       }
     } catch {
-      status.textContent = 'Etwas ist schiefgelaufen. Bitte per E-Mail melden.';
+      status.textContent = 'Das hat leider nicht geklappt. Schreib uns bitte per E-Mail.';
       status.style.color = 'var(--color-coral-ink)';
     } finally {
       btn.disabled = false;

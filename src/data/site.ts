@@ -16,11 +16,11 @@ export const detectFlow: { icon: IconName; title: string; text: string; tone: 'b
 
 export const features: { icon: IconName; title: string; text: string }[] = [
   { icon: 'camera', title: 'Kamera-Hilfe', text: 'Die App vergleicht das Kamerabild direkt auf dem Gerät mit einem Foto. Das ist eine Hilfe und kein Nachweis.' },
-  { icon: 'voice', title: 'Leichte Sprache und Vorlesen', text: 'In einfachen Worten geschrieben. Eine Prüfgruppe hat die Texte noch nicht geprüft. Jeder Schritt wird vorgelesen, Stimme und Tempo lassen sich einstellen.' },
-  { icon: 'steps', title: 'Schritt für Schritt', text: 'Ruhige Führung mit Overlay und sanften Hinweisen statt Fehlermeldungen.' },
+  { icon: 'voice', title: 'Leichte Sprache und Vorlesen', text: 'In einfachen Worten geschrieben, und jeder Schritt wird vorgelesen. Stimme und Tempo kannst du einstellen. Eine Prüfgruppe hat die Texte noch nicht geprüft.' },
+  { icon: 'steps', title: 'Schritt für Schritt', text: 'Ruhige Begleitung mit sanften Hinweisen statt Fehlermeldungen.' },
   { icon: 'star', title: 'Sticker ohne Wettbewerb', text: 'Belohnung nur für dich, ohne Vergleich mit anderen.' },
   { icon: 'people', title: 'Mehrere Personen, ein Gerät', text: 'Eigene Profile mit eigenem Fortschritt, Stickern und Berichten. Ideal für ein gemeinsames Tablet.' },
-  { icon: 'pin', title: 'Betreuer-Modus mit PIN', text: 'Ein geschützter Bereich für Betreuende. Die PIN selbst speichert die App nicht, nur einen Prüfwert. Vergessen heißt: Die App kann sie nicht zurücksetzen.' },
+  { icon: 'pin', title: 'Betreuer-Modus mit PIN', text: 'Ein geschützter Bereich für Betreuende. Merk dir die PIN gut. Die App speichert nur einen Prüfwert und kann sie nicht zurücksetzen, wenn du sie vergisst.' },
   { icon: 'pencil', title: 'Eigene Aufgaben', text: 'Neue Aufgaben selbst anlegen, mit eigenen Fotos und selbst aufgenommener Ansage.' },
   { icon: 'report', title: 'Berichte als PDF', text: 'Wie oft geübt wurde und was die Kamera nicht erkannt hat. Für Eltern, Einrichtung und Kostenträger. Kein Nachweis über Fähigkeiten.' },
   { icon: 'offline', title: 'Offline und privat', text: 'Üben geht ohne Internet. Fotos und Namen bleiben auf dem Gerät, außer du teilst sie. Keine Cloud, kein Konto.' },

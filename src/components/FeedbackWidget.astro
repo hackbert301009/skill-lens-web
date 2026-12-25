@@ -19,6 +19,7 @@ const ratingCaptions: Record<string, string> = {
   id="fw-trigger"
   type="button"
   class="fw-trigger btn btn-primary"
+  aria-label="Feedback geben"
   aria-haspopup="dialog"
   aria-controls="fw-dialog"
   data-open-feedback="bewertung"
@@ -244,11 +245,11 @@ const ratingCaptions: Record<string, string> = {
         setTimeout(closeModal, 1600);
       } else {
         const data = await res.json().catch(() => ({}));
-        status.textContent = data?.errors?.[0]?.message || 'Etwas ist schiefgelaufen. Bitte per E-Mail melden.';
+        status.textContent = data?.errors?.[0]?.message || 'Das hat leider nicht geklappt. Schreib uns bitte per E-Mail.';
         status.style.color = 'var(--color-coral-ink)';
       }
     } catch {
-      status.textContent = 'Etwas ist schiefgelaufen. Bitte per E-Mail melden.';
+      status.textContent = 'Das hat leider nicht geklappt. Schreib uns bitte per E-Mail.';
       status.style.color = 'var(--color-coral-ink)';
     } finally {
       submitBtn.disabled = false;
