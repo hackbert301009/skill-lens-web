@@ -3,9 +3,9 @@
 //
 // Die APKs liegen als Anhänge an GitHub-Releases. GitHub zählt jeden Abruf
 // serverseitig und veröffentlicht den Stand über die offene API
-// (assets[].download_count). Die Zahl ist damit für alle einsehbar und von
-// Besuchenden nicht manipulierbar — anders als ein Zähler im Browser-Speicher
-// oder ein freier Counter-Dienst, bei dem jeder hochzählen könnte.
+// (assets[].download_count). Der GitHub-Anteil ist damit für alle einsehbar.
+// Mehrfaches Laden zählt mehrfach. Wird ein Release gelöscht, fallen seine
+// Abrufe aus der Zahl: alte Releases also stehen lassen.
 //
 // Ablauf: Beim Bauen der Seite wird der Stand geholt und fest in die Seite
 // geschrieben (funktioniert auch ohne JavaScript). Im Browser wird derselbe

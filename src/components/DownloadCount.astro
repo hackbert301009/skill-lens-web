@@ -1,9 +1,9 @@
 ---
 // Zeigt, wie oft Skill-Lens heruntergeladen wurde.
-// Die Zahl stammt von GitHub (siehe src/data/downloads.ts): serverseitig
-// gezählt, öffentlich einsehbar, für Besuchende nicht veränderbar.
+// Fester Startwert plus GitHub-Zählung seitdem (siehe src/data/downloads.ts).
+// Mehrfaches Laden zählt mehrfach. Der Text im Kasten sagt beides.
 import Icon from './Icon.astro';
-import { fetchDownloadCount, formatCount, RELEASES_URL } from '../data/downloads';
+import { BASELINE, BASELINE_SNAPSHOT, fetchDownloadCount, formatCount, RELEASES_URL } from '../data/downloads';
 
 interface Props {
   /** 'card' = eigener Kasten mit Erklärung, 'chip' = kleine Pille für Listen. */
@@ -38,9 +38,9 @@ const data = {
         Schon <span class="text-brand-600" data-dl-value>{formatted}</span> Mal heruntergeladen
       </p>
       <p class="mt-2 text-lg text-muted">
-        Diese Zahl zählt GitHub selbst mit, jedes Mal wenn jemand die App-Datei lädt.
-        Ich kann sie nicht schönrechnen und niemand kann sie hochklicken:
-        <a href={RELEASES_URL} rel="noopener" class="font-semibold text-brand-600">du kannst sie dort selbst nachsehen</a>.
+        Der Startwert von {BASELINE} Downloads am 29. September 2026 stammt von mir. GitHub hatte davon erst
+        {BASELINE_SNAPSHOT} gezählt. Seitdem zählt GitHub jeden Abruf der App-Datei mit, auch wenn dieselbe Person
+        mehrmals lädt. <a href={RELEASES_URL} rel="noopener" class="font-semibold text-brand-600">Zu den Zahlen bei GitHub</a>.
       </p>
     </div>
   </div>
