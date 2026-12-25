@@ -48,7 +48,7 @@ const steps = [
   {
     icon: 'download' as const,
     title: 'Datei holen',
-    text: 'Tipp weiter unten auf den großen Knopf. skill-lens.apk landet in ein paar Sekunden auf deinem Handy. Schneller, als dieser Satz zu lesen war.',
+    text: 'Such dir weiter unten deine Version aus und tipp auf den Knopf. Die Datei ist groß, am besten lädst du sie im WLAN.',
   },
   {
     icon: 'pin' as const,
@@ -70,11 +70,11 @@ const steps = [
 const faqs = [
   {
     q: 'Warum kommt Skill-Lens nicht aus dem Play Store?',
-    a: 'Ganz ehrlich: der Play Store kostet Gebühren und verlangt einiges an Bürokratie für ein Ein-Personen-Herzensprojekt. Der direkte Weg über diese Seite ist genauso sicher, nur schneller für dich und mich.',
+    a: 'Ganz ehrlich: der Play Store kostet Gebühren und verlangt einiges an Bürokratie für ein Ein-Personen-Herzensprojekt. Dafür fehlt hier die Prüfung, die Google im Play Store macht. Lade die App deshalb nur über diese Seite.',
   },
   {
     q: 'Ist die Warnmeldung beim Installieren gefährlich?',
-    a: 'Nein. Dein Handy warnt bei jeder App außerhalb des Play Stores, egal wie vertrauenswürdig sie ist. Das ist Android, das seinen Job macht, keine Sicherheitslücke.',
+    a: 'Dein Handy warnt bei jeder App, die nicht aus dem Play Store kommt. Die Meldung sagt nichts darüber, ob die Datei gut oder schlecht ist. Achte deshalb darauf, dass du sie über diese Seite geladen hast.',
   },
   {
     q: 'Was passiert mit meinen Daten und Fotos?',
@@ -95,7 +95,7 @@ const faqs = [
     eyebrow="📲 Direkt von mir zu dir"
     icon="download"
     title="Skill-Lens aufs Handy holen"
-    lead="Kein Play Store, kein Konto, keine Warteschlange. Nur du, dein Handy und vier kleine Schritte, die wirklich jeder schafft."
+    lead="Kein Play Store, kein Konto, keine Warteschlange. Nur du, dein Handy und vier kleine Schritte."
   />
 
   <!-- TRUST -->
@@ -103,11 +103,11 @@ const faqs = [
     <div class="card reveal flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:p-7">
       <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-grass-soft text-grass"><Icon name="shield" class="h-6 w-6" /></span>
       <div>
-        <h2 class="text-xl">Ehrlich gesagt: das ist unbedenklich</h2>
+        <h2 class="text-xl">Woher die Datei kommt</h2>
         <p class="mt-1 text-lg text-muted">
-          Die Datei kommt direkt von dieser Webseite, verschlüsselt per HTTPS, genau wie diese Seite selbst.
-          Ich habe den Code auch selbst geschrieben, und du musst mir nicht einmal glauben:
-          <a href="/open-source" class="font-semibold text-brand-600">schau ihn dir auf GitHub an</a>.
+          Die App-Datei liegt bei GitHub und wird verschlüsselt per HTTPS geladen. Die Prüfung des Play Stores
+          hat sie nicht durchlaufen. Der Quellcode der App ist zurzeit nicht öffentlich.
+          <a href="/open-source" class="font-semibold text-brand-600">Mehr zum Stand der Offenheit</a>.
         </p>
       </div>
     </div>

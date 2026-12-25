@@ -4,8 +4,8 @@ import PageHeader from '../components/PageHeader.astro';
 import Icon from '../components/Icon.astro';
 
 const pillars = [
-  { icon: 'github', title: 'Auf offener Technik gebaut', text: 'Skill-Lens nutzt offene Werkzeuge wie React Native, Expo und TensorFlow.js. Die Objekterkennung läuft direkt auf dem Gerät.' },
-  { icon: 'lens', title: 'Offen und nachvollziehbar', text: 'Nichts ist versteckt. Auch der einmalige Modell-Download beim ersten Start wird klar benannt.' },
+  { icon: 'github', title: 'Auf offener Technik gebaut', text: 'Skill-Lens nutzt offene Werkzeuge wie React Native, Expo und TensorFlow.js. Der Bildvergleich läuft direkt auf dem Gerät.' },
+  { icon: 'lens', title: 'Apache-Lizenz 2.0', text: 'Unter dieser offenen Lizenz steht der Quellcode der App. Öffentlich einsehbar ist er zurzeit aber noch nicht.' },
   { icon: 'shield', title: 'Datensparsam', text: 'Fotos, Namen und Fortschritt bleiben auf dem Gerät. Es gibt keinen Anbieter-Server für diese Daten.' },
   { icon: 'heart', title: 'Kein Gewinn', text: 'Die lokale Version ist gratis. Die Cloud-Version deckt nur die echten Serverkosten. Gewinn: 0 Euro.' },
 ];
@@ -17,12 +17,12 @@ const help = [
 ];
 ---
 
-<Base title="Open Source · Bewusst offen gebaut">
+<Base title="Open Source · Stand der Offenheit">
   <PageHeader
-    eyebrow="Bewusst offen"
+    eyebrow="Wie offen ist Skill-Lens?"
     icon="github"
-    title="Offen gebaut, ehrlich gemeint"
-    lead="Skill-Lens entsteht auf einer Open-Source-Basis: offen, nachvollziehbar und ohne Gewinnabsicht."
+    title="Auf offener Technik gebaut"
+    lead="Skill-Lens nutzt offene Werkzeuge und steht unter einer offenen Lizenz. Der Quellcode der App ist noch nicht öffentlich."
   />
 
   <section class="mx-auto max-w-6xl px-5 py-12">
@@ -65,7 +65,7 @@ const help = [
       </div>
       <div class="mt-10 flex flex-wrap gap-3">
         <a href="/kontakt" class="btn btn-primary">Mitmachen und Kontakt <Icon name="arrow" class="h-5 w-5" /></a>
-        <a href="https://github.com/hackbert301009" rel="me noopener" class="btn btn-secondary"><Icon name="github" class="h-5 w-5" /> GitHub</a>
+        <a href="https://github.com/hackbert301009" rel="me noopener" class="btn btn-secondary"><Icon name="github" class="h-5 w-5" /> GitHub-Profil</a>
       </div>
     </div>
   </section>
