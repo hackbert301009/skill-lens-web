@@ -92,14 +92,13 @@ const stories: Story[] = [
     </button>
   </div>
 
-  <div class="sl-stories-dots" role="tablist" aria-label="Beispiel auswählen">
+  <div class="sl-stories-dots" role="group" aria-label="Beispiel auswählen">
     {stories.map((s, i) => (
       <button
         type="button"
         class="sl-stories-dot"
         data-dot={i}
-        role="tab"
-        aria-selected={i === 0 ? 'true' : 'false'}
+        aria-current={i === 0 ? 'true' : 'false'}
         aria-label={`Beispiel ${i + 1} von ${stories.length}: ${s.task}`}
       />
     ))}
@@ -111,7 +110,6 @@ const stories: Story[] = [
     const root = document.getElementById('stories');
     if (!root) return;
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const track = root.querySelector<HTMLElement>('.sl-stories-track');
     const slides = Array.from(root.querySelectorAll<HTMLElement>('.sl-stories-slide'));
     const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('.sl-stories-dot'));
@@ -120,15 +118,14 @@ const stories: Story[] = [
     const count = slides.length;
     if (!track || count === 0) return;
 
+    // Bewusst ohne Selbstlauf: wer langsam liest, soll in Ruhe lesen können.
     let index = 0;
-    let timer: ReturnType<typeof setInterval> | null = null;
-    const AUTOPLAY_MS = 6000;
 
     function render() {
       track!.style.transform = `translateX(-${index * (100 / count)}%)`;
       slides.forEach((s, i) => s.setAttribute('aria-hidden', i === index ? 'false' : 'true'));
       dots.forEach((d, i) => {
-        d.setAttribute('aria-selected', i === index ? 'true' : 'false');
+        d.setAttribute('aria-current', i === index ? 'true' : 'false');
         d.classList.toggle('is-active', i === index);
       });
       const task = slides[index]?.querySelector('.sl-stories-task')?.textContent ?? '';
@@ -140,40 +137,20 @@ const stories: Story[] = [
       render();
     }
 
-    function startAutoplay() {
-      if (reduceMotion || timer !== null) return;
-      timer = setInterval(() => goTo(index + 1), AUTOPLAY_MS);
-    }
-    function stopAutoplay() {
-      if (timer !== null) {
-        clearInterval(timer);
-        timer = null;
-      }
-    }
 
     navButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const dir = Number(btn.dataset.dir ?? '1');
         goTo(index + dir);
-        stopAutoplay();
-        startAutoplay();
       });
     });
     dots.forEach((dot) => {
       dot.addEventListener('click', () => {
         goTo(Number(dot.dataset.dot ?? '0'));
-        stopAutoplay();
-        startAutoplay();
       });
     });
 
-    root.addEventListener('mouseenter', stopAutoplay);
-    root.addEventListener('mouseleave', startAutoplay);
-    root.addEventListener('focusin', stopAutoplay);
-    root.addEventListener('focusout', startAutoplay);
-
     render();
-    startAutoplay();
   })();
 </script>
 
@@ -242,7 +219,7 @@ const stories: Story[] = [
   .sl-stories-row p { margin: 0; color: var(--color-muted); font-size: 0.95rem; }
   .sl-stories-tag {
     align-self: flex-start;
-    font-size: 0.72rem;
+    font-size: 0.85rem;
     font-weight: 700;
     color: var(--color-muted);
     text-transform: uppercase;
@@ -261,8 +238,8 @@ const stories: Story[] = [
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
     border-radius: 999px;
     background: var(--color-surface);
     border: 1px solid var(--color-line);
@@ -280,20 +257,18 @@ const stories: Story[] = [
   .sl-stories-dots {
     display: flex;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.25rem;
   }
   .sl-stories-dot {
-    width: 0.55rem;
-    height: 0.55rem;
+    /* Sichtbar bleibt ein kleiner Punkt, tippen lässt sich die ganze Fläche. */
+    box-sizing: content-box;
+    width: 0.7rem;
+    height: 0.7rem;
     border-radius: 999px;
-    background: var(--color-line-strong);
+    background: var(--color-faint) content-box;
     border: none;
     cursor: pointer;
-    padding: 0;
-    transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+    padding: 0.5rem;
   }
-  .sl-stories-dot.is-active {
-    background: var(--color-brand);
-    transform: scale(1.3);
-  }
+  .sl-stories-dot.is-active { background-color: var(--color-brand); transform: scale(1.3); }
 </style>

@@ -47,6 +47,27 @@ const og = new URL('/og.png', Astro.site).href;
     <Footer />
     <FeedbackWidget />
 
+    <script is:inline>
+      // Hält die Tab-Taste in einem offenen Fenster (Feedback, Anleitung).
+      window.slKeepFocusIn = (dialog, e) => {
+        if (e.key !== 'Tab') return;
+        const items = [...dialog.querySelectorAll('a[href], button, input, textarea, select, iframe')].filter(
+          (el) => !el.disabled && el.tabIndex >= 0 && el.offsetParent !== null,
+        );
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        const outside = !dialog.contains(document.activeElement);
+        if (e.shiftKey && (outside || document.activeElement === first)) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (outside || document.activeElement === last)) {
+          e.preventDefault();
+          first.focus();
+        }
+      };
+    </script>
+
     <script>
       const reveal = () => {
         const els = document.querySelectorAll('.reveal');

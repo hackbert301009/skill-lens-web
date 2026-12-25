@@ -17,7 +17,7 @@ const GUIDE_PDF = '/downloads/skill-lens-erste-schritte.pdf';
   <div class="gm-head">
     <p class="eyebrow mb-2"><Icon name="report" class="h-5 w-5" /> Anleitung</p>
     <h2 id="gm-title" class="text-2xl">Erste Schritte mit Skill-Lens</h2>
-    <p class="mt-1 text-base text-muted">Einrichtung, erste Aufgabe und der Betreuer-Bereich — kurz erklärt.</p>
+    <p class="mt-1 text-base text-muted">Einrichtung, erste Aufgabe und der Betreuer-Bereich, kurz erklärt.</p>
   </div>
 
   <div class="gm-frame-wrap">
@@ -72,7 +72,9 @@ const GUIDE_PDF = '/downloads/skill-lens-erste-schritte.pdf';
   closeBtn?.addEventListener('click', closeModal);
   backdrop?.addEventListener('click', closeModal);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !dialog.hidden) closeModal();
+    if (dialog.hidden) return;
+    if (e.key === 'Escape') closeModal();
+    window.slKeepFocusIn?.(dialog, e);
   });
 </script>
 

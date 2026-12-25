@@ -32,9 +32,9 @@ const months = [...new Map(posts.map((p) => [monthKey(p.data.date), p.data.date]
   <section class="mx-auto max-w-3xl px-5 pb-24">
     {months.length > 0 && (
       <div class="reveal mb-8 flex flex-wrap gap-2" role="group" aria-label="Nach Monat filtern">
-        <button type="button" class="blog-filter is-active" data-month-filter="all">Alle</button>
+        <button type="button" class="blog-filter is-active" aria-pressed="true" data-month-filter="all">Alle</button>
         {months.map((m) => (
-          <button type="button" class="blog-filter" data-month-filter={m.key}>{m.label}</button>
+          <button type="button" class="blog-filter" aria-pressed="false" data-month-filter={m.key}>{m.label}</button>
         ))}
       </div>
     )}
@@ -82,7 +82,11 @@ const months = [...new Map(posts.map((p) => [monthKey(p.data.date), p.data.date]
         if (match) visible += 1;
       });
       if (empty) empty.hidden = visible > 0;
-      filters.forEach((btn) => btn.classList.toggle('is-active', btn.dataset.monthFilter === month));
+      filters.forEach((btn) => {
+        const active = btn.dataset.monthFilter === month;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
     }
 
     filters.forEach((btn) => {
