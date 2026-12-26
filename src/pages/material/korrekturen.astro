@@ -1,0 +1,58 @@
+---
+// Diese Adresse ist auf den Blättern gedruckt: skill-lens.de/material/korrekturen. Sie muss bleiben.
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Icon from '../../components/Icon.astro';
+import { datumText, entwuerfe, fertig, korrekturen, korrekturenStand } from '../../data/korrekturen.ts';
+import { shopAn, VORLAGE } from '../../data/shop.mjs';
+---
+
+<Base title="Korrekturen: Fehler in den Blättern · Skill-Lens" description="Hier stehen Fehler in den Blättern von Skill-Lens und was ich geändert habe.">
+  <PageHeader eyebrow="Blätter zum Ausdrucken" icon="pencil" title="Korrekturen" lead="Hier stehen Fehler in den Blättern und was ich geändert habe." />
+
+  <div class="mx-auto max-w-4xl px-5 pb-8">
+    <section class="card p-6 sm:p-8">
+      <h2 class="text-2xl sm:text-3xl">Alle Korrekturen</h2>
+      {korrekturen.length === 0 ? (
+        <p class="mt-3 text-xl font-bold">Noch gibt es keine Korrekturen.</p>
+      ) : (
+        <ul class="mt-4 border-t border-line-strong">
+          {korrekturen.map((k) => (
+            <li class="border-b border-line-strong py-5">
+              <h3 class="text-xl">{k.blatt}, Version {k.alteVersion}</h3>
+              <p class="mt-1 text-base text-muted">{datumText(k.datum)}</p>
+              <p class="mt-2 text-lg">{k.text}</p>
+              <p class="mt-2 text-lg font-bold">
+                {k.neueVersion ? `Bitte nimm die neue Version ${k.neueVersion}.` : 'Bitte benutze dieses Blatt nicht mehr. Eine neue Version gibt es noch nicht.'}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p class="mt-3 text-lg text-muted">Stand: {datumText(korrekturenStand)}</p>
+    </section>
+
+    <div class="grid gap-x-12 gap-y-10 pt-12 md:grid-cols-2">
+      <section>
+        <h2 class="text-2xl">Hast du ein Blatt ausgedruckt?</h2>
+        <p class="mt-3 text-lg">Ich weiß nicht, wer ein Blatt hat. Schau deshalb bitte ab und zu hier nach.</p>
+        <p class="mt-3 text-lg">Die Version steht klein unten auf dem Blatt. Das ist die neueste Version:</p>
+        <ul class="mt-3 list-disc pl-6 text-lg">
+          {fertig.map((b) => <li>{b.blatt}: Version {b.version} vom {datumText(b.datum)}</li>)}
+        </ul>
+        <p class="mt-3 text-lg">Diese Blätter sind noch Entwürfe: {entwuerfe.join(', ')}. Dort steht Version&nbsp;0.1.</p>
+        {shopAn && <a href={VORLAGE} class="btn btn-secondary mt-6">Leere Vorlage ansehen <Icon name="arrow" class="h-5 w-5" /></a>}
+      </section>
+      <section>
+        <h2 class="text-2xl">Hast du einen Fehler gefunden?</h2>
+        <p class="mt-3 text-lg">Schreib mir oder ruf mich an. Das hilft mir:</p>
+        <ul class="mt-3 list-disc pl-6 text-lg">
+          <li>Wie heißt das Blatt?</li>
+          <li>Welche Version steht unten auf dem Blatt?</li>
+          <li>Was ist falsch oder schwer?</li>
+        </ul>
+        <a href="/kontakt" class="btn btn-primary mt-6">Zum Kontakt <Icon name="arrow" class="h-5 w-5" /></a>
+      </section>
+    </div>
+  </div>
+</Base>

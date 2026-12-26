@@ -1,0 +1,24 @@
+---
+// Hinweis auf den Shop für die Startseite. Nur zeigen, wenn shopAn gilt.
+import Icon from './Icon.astro';
+import ShopFilm from './ShopFilm.astro';
+import { VORLAGE } from '../data/shop.mjs';
+---
+
+<section class="border-t border-line" aria-labelledby="shop-titel">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 lg:grid-cols-[2fr_3fr] lg:gap-14">
+    <div>
+      <p class="eyebrow mb-3"><Icon name="book" class="h-5 w-5" /> Auch auf Papier</p>
+      <h2 id="shop-titel" class="text-3xl sm:text-4xl">Mach deine eigene Anleitung</h2>
+      <p class="mt-4 text-xl text-muted">
+        Mit Fotos von deinem Ort. Die leere Vorlage ist gratis und zum Ausdrucken. Du brauchst kein Konto und auch die App nicht.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href={VORLAGE} class="btn btn-primary">Leere Vorlage ansehen <Icon name="arrow" class="h-5 w-5" /></a>
+        <a href="/shop" class="btn btn-secondary">Mehr über den Shop</a>
+      </div>
+      <p class="mt-4 text-base text-muted">Die Vorlage liegt im Shop: shop.skill-lens.de</p>
+    </div>
+    <ShopFilm />
+  </div>
+</section>

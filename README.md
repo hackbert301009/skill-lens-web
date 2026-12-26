@@ -21,7 +21,7 @@ npm install
 npm run dev      # lokaler Dev-Server
 npm run build    # Produktions-Build nach ./dist
 npm run preview  # Build lokal ansehen
-npm test         # Regeln für die Release-Angaben
+npm test         # Regeln für die Release-Angaben und den Shop-Schalter
 npm run check:release  # sind Version, Datum und Prüfsummen vollständig?
 ```
 
@@ -30,6 +30,23 @@ npm run check:release  # sind Version, Datum und Prüfsummen vollständig?
 Version, Datum, Größe und Prüfsummen stehen in `src/data/release.json`, dazu kommt ein
 Blogartikel. Solange etwas fehlt oder nicht zum GitHub-Release passt, bricht der Build auf
 dem Server ab und die bisherige Website bleibt online.
+
+## Hinweis auf den Shop
+
+Alles, was auf shop.skill-lens.de zeigt, hängt an `SCHALTER` in `src/data/shop.mjs`. Er steht auf
+`aus`. Dann gibt es weder Film noch Abschnitt, Seite oder Link.
+
+```bash
+SHOP_PROBE=an npm run build                       # Probe nach dist-probe-an/, nie nach dist/
+npx astro preview --outDir dist-probe-an          # Probe ansehen
+npm run check:shop                                # ist die leere Vorlage im Shop wirklich zu laden?
+```
+
+Erst wenn `check:shop` nichts meldet, `SCHALTER` auf `an` stellen. Hier stehen nur Hinweise, keine
+Preise und kein Bestellen. Film und Bilder liegen in `src/assets/shop/`.
+
+`/material/korrekturen` gibt es immer, denn die Adresse ist auf den Blättern gedruckt. Einträge
+kommen in `src/data/korrekturen.ts` und genauso in den Shop.
 
 ## Hosting
 

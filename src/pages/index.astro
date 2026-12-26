@@ -5,6 +5,8 @@ import PhoneFrame from '../components/PhoneFrame.astro';
 import { steps, features, tasks, editions } from '../data/site.ts';
 import shotStart from '../assets/shots/shot-start.png';
 import DownloadCount from '../components/DownloadCount.astro';
+import ShopAbschnitt from '../components/ShopAbschnitt.astro';
+import { shopAn } from '../data/shop.mjs';
 
 const toneClass: Record<string, string> = {
   grass: 'text-grass bg-grass-soft',
@@ -178,6 +180,8 @@ const homeFeatures = features.slice(0, 6);
       ))}
     </ul>
   </section>
+
+  {shopAn && <ShopAbschnitt />}
 
   <!-- EDITIONS -->
   <section class="border-y border-line bg-surface">

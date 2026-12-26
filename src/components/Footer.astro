@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
+import { shopAn } from '../data/shop.mjs';
 
 const cols = [
   {
@@ -15,6 +16,7 @@ const cols = [
   {
     title: 'Projekt',
     links: [
+      ...(shopAn ? [{ href: '/shop', label: 'Shop' }] : []),
       { href: '/motivation', label: 'Motivation' },
       { href: '/blog', label: 'Blog' },
       { href: '/open-source', label: 'Open Source' },
