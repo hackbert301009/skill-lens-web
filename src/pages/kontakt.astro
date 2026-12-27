@@ -4,7 +4,7 @@ import PageHeader from '../components/PageHeader.astro';
 import Icon from '../components/Icon.astro';
 
 const channels = [
-  { icon: 'mail', label: 'E-Mail', handle: 'Heruth@eyespec-faw.de', href: 'mailto:Heruth@eyespec-faw.de', ext: false },
+  { icon: 'mail', label: 'E-Mail', handle: 'albert.heruth@sterilvision.de', href: 'mailto:albert.heruth@sterilvision.de', ext: false },
   { icon: 'phone', label: 'Telefon', handle: '015204277531', href: 'tel:+4915204277531', ext: false },
   { icon: 'lens', label: 'Webseite', handle: 'hackbert.org', href: 'https://hackbert.org', ext: true },
 ];
@@ -114,11 +114,11 @@ const channels = [
         status.textContent = 'Danke! Deine Nachricht ist angekommen.';
         status.style.color = 'var(--color-grass)';
       } else {
-        status.textContent = 'Das hat leider nicht geklappt. Schreib mir bitte an Heruth@eyespec-faw.de.';
+        status.textContent = 'Das hat leider nicht geklappt. Schreib mir bitte an albert.heruth@sterilvision.de.';
         status.style.color = 'var(--color-coral-ink)';
       }
     } catch {
-      status.textContent = 'Das hat leider nicht geklappt. Schreib mir bitte an Heruth@eyespec-faw.de.';
+      status.textContent = 'Das hat leider nicht geklappt. Schreib mir bitte an albert.heruth@sterilvision.de.';
       status.style.color = 'var(--color-coral-ink)';
     } finally {
       btn.disabled = false;
