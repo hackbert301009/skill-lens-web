@@ -6,6 +6,7 @@ import { steps, features, tasks, editions } from '../data/site.ts';
 import shotStart from '../assets/shots/shot-start.png';
 import DownloadCount from '../components/DownloadCount.astro';
 import ShopAbschnitt from '../components/ShopAbschnitt.astro';
+import { geld } from '../data/geld.mjs';
 import { shopAn } from '../data/shop.mjs';
 
 const toneClass: Record<string, string> = {
@@ -106,7 +107,7 @@ const homeFeatures = features.slice(0, 6);
         { icon: 'offline', t: 'Ohne Cloud', d: 'Fotos bleiben auf dem Gerät.' },
         { icon: 'voice', t: 'Vorlesen', d: 'Die Schritte werden vorgelesen.' },
         { icon: 'tap', t: 'Große Knöpfe', d: 'Klar, ruhig, gut bedienbar.' },
-        { icon: 'heart', t: 'Ohne Gewinn', d: 'Ein Herzensprojekt, kein Geschäft.' },
+        { icon: 'heart', ...geld.kurz },
       ].map((x) => (
         <li class="card reveal flex items-start gap-4 p-5">
           <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand-600"><Icon name={x.icon as any} class="h-6 w-6" /></span>
@@ -187,7 +188,7 @@ const homeFeatures = features.slice(0, 6);
   <section class="border-y border-line bg-surface">
     <div class="mx-auto max-w-5xl px-5 py-16">
       <div class="reveal mb-10 text-center">
-        <p class="eyebrow mb-3 justify-center"><Icon name="heart" class="h-5 w-5" /> Kostenlos, ohne Gewinn</p>
+        <p class="eyebrow mb-3 justify-center"><Icon name="heart" class="h-5 w-5" /> {geld.zeile}</p>
         <h2 class="text-3xl sm:text-4xl">Was es heute gibt, und was nicht</h2>
       </div>
       <div class="grid gap-6 md:grid-cols-2">
@@ -217,11 +218,12 @@ const homeFeatures = features.slice(0, 6);
   <!-- MOTIVATION TEASER -->
   <section class="mx-auto max-w-4xl px-5 py-20 text-center">
     <p class="eyebrow mb-3 justify-center"><Icon name="heart" class="h-5 w-5" /> Warum es das gibt</p>
-    <h2 class="reveal text-3xl sm:text-4xl">Ein Herzensprojekt, kein Geschäft</h2>
+    <h2 class="reveal text-3xl sm:text-4xl">{geld.titel}</h2>
     <p class="reveal mx-auto mt-5 max-w-2xl text-xl text-muted">
       Skill-Lens soll Menschen mehr Selbstständigkeit geben. Ob das gelingt, ist noch nicht untersucht. Jede Person
       übt im eigenen Tempo. Ohne Vergleich, ohne Druck.
     </p>
+    {geld.zusatz && <p class="reveal mx-auto mt-4 max-w-2xl text-xl text-muted">{geld.zusatz}</p>}
     <div class="reveal mt-8 flex flex-wrap justify-center gap-3">
       <a href="/motivation" class="btn btn-secondary">Die Geschichte lesen <Icon name="arrow" class="h-5 w-5" /></a>
       <a href="/open-source" class="btn btn-secondary"><Icon name="github" class="h-5 w-5" /> Open Source</a>

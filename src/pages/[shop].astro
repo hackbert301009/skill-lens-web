@@ -13,13 +13,15 @@ export function getStaticPaths() {
 
 const schritte = [
   { titel: 'Fotos machen', text: 'Mach ein Foto für jeden Schritt. Fotografier keine Gesichter.' },
-  { titel: 'Fotos einkleben', text: 'Oder setz die Fotos am Computer ein.' },
+  { titel: 'Fotos drucken und einkleben', text: 'Druck die Fotos klein aus. Kleb sie auf das Blatt.' },
   { titel: 'Sätze schreiben', text: 'Schreib zu jedem Foto einen kurzen Satz.' },
 ];
+// Wie im Shop: `gefahren` in src/data/artikel.ts. Ändert sich dort etwas, dann auch hier.
+const gefahren = ['Herd und heißes Wasser', 'scharfe Messer', 'Medikamente', 'gefährliche Reinigungsmittel', 'Maschinen'];
 const fragen = [
   { frage: 'Kostet das etwas?', antwort: 'Nein. Alles im Gratis-Regal kostet nichts. Du brauchst auch kein Konto.' },
   { frage: 'Brauche ich dafür die App?', antwort: 'Nein. Die Blätter gehen ohne App. Und die App geht ohne die Blätter.' },
-  { frage: 'Welche Aufgaben passen?', antwort: 'Nimm nur ungefährliche Aufgaben. Also nichts mit Herd, scharfen Messern, Medikamenten, gefährlichen Reinigern oder Maschinen.' },
+  { frage: 'Welche Aufgaben passen?', antwort: 'Nimm nur ungefährliche Aufgaben. Diese Dinge kommen nicht vor:', liste: gefahren },
   { frage: 'Hat jemand die Vorlage geprüft?', antwort: 'Noch nicht. Menschen mit Lernschwierigkeiten haben sie noch nicht geprüft.' },
 ];
 ---
@@ -69,6 +71,7 @@ const fragen = [
         <div>
           <h3 class="text-xl">{f.frage}</h3>
           <p class="mt-2 text-lg text-muted">{f.antwort}</p>
+          {f.liste && <ul class="mt-2 list-disc pl-6 text-lg text-muted">{f.liste.map((x) => <li>{x}</li>)}</ul>}
         </div>
       ))}
     </div>

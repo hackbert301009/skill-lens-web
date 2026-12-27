@@ -42,7 +42,15 @@ npx astro preview --outDir dist-probe-an          # Probe ansehen
 npm run check:shop                                # ist die leere Vorlage im Shop wirklich zu laden?
 ```
 
-Erst wenn `check:shop` nichts meldet, `SCHALTER` auf `an` stellen. Hier stehen nur Hinweise, keine
+**Der Schalter versteckt nichts im Repo.** `github.com/hackbert301009/skill-lens-web` ist öffentlich. Ein
+Push macht Texte, Film und den Plan mit den Schulungen für alle lesbar, auch auf einem anderen Zweig und
+auch mit `aus`. Der Schalter entscheidet nur, was auf der Website steht. Ein Push auf `main` ändert dazu
+sofort die Website. Also erst pushen, wenn beides öffentlich sein darf.
+
+Was die Website über Geld sagt, steht in `src/data/geld.mjs`. Mit `an` gilt dort der neue Vorschlag, mit
+`aus` bleiben die Sätze wie bisher.
+
+Erst wenn `check:shop` nichts meldet und die Liste darunter abgehakt ist, `SCHALTER` auf `an` stellen. Hier stehen nur Hinweise, keine
 Preise und kein Bestellen. Film und Bilder liegen in `src/assets/shop/`.
 
 `/material/korrekturen` gibt es immer, denn die Adresse ist auf den Blättern gedruckt. Einträge

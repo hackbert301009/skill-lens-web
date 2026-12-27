@@ -2,12 +2,13 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Icon from '../components/Icon.astro';
+import { geld } from '../data/geld.mjs';
 
 const pillars = [
   { icon: 'github', title: 'Offene Werkzeuge', text: 'Dazu gehören React Native, Expo und TensorFlow.js. Der Bildvergleich läuft direkt auf dem Gerät.' },
   { icon: 'lens', title: 'Apache-Lizenz 2.0', text: 'Der Quellcode der App steht unter dieser offenen Lizenz. Anschauen kannst du ihn zurzeit aber noch nicht.' },
   { icon: 'shield', title: 'Datensparsam', text: 'Fotos, Namen und Fortschritt bleiben auf dem Gerät. Es gibt keinen Anbieter-Server für diese Daten.' },
-  { icon: 'heart', title: 'Kein Gewinn', text: 'Die App ist gratis. Es gibt keine Werbung und keine bezahlte Version.' },
+  { icon: 'heart', title: geld.wert, text: 'Die App ist gratis. Es gibt keine Werbung und keine bezahlte Version.' },
 ];
 
 const help = [
@@ -41,7 +42,7 @@ const help = [
   <section class="mx-auto max-w-4xl px-5 pb-4">
     <div class="reveal flex flex-col items-center gap-3 rounded-2xl border-2 border-grass/40 bg-grass-soft p-7 text-center">
       <span class="grid h-12 w-12 place-items-center rounded-2xl bg-white text-grass"><Icon name="heart" class="h-6 w-6" /></span>
-      <p class="font-display text-2xl font-bold text-ink">Gewinn für den Anbieter: 0 Euro.</p>
+      <p class="font-display text-2xl font-bold text-ink">{geld.offen}</p>
       <p class="text-lg text-muted">Die App kostet nichts. Eine Cloud-Version gibt es zurzeit nicht.</p>
     </div>
   </section>

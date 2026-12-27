@@ -5,7 +5,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { DATEIEN, dateiUrl, SHOP } from '../src/data/shop.mjs';
+import { DATEIEN, dateiUrl, liesDatei, SHOP } from '../src/data/shop.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const astro = join(root, 'node_modules/astro/bin/astro.mjs');
@@ -60,6 +60,31 @@ test('an: keine Preise und kein Bestellen bei den Hinweisen', () => {
   for (const text of [abschnitt, seite.an.html['shop/index.html'].match(/<main[\s\S]*<\/main>/)[0]]) {
     assert.doesNotMatch(text, /€|\bEuro\b|Preis|bestell|kaufen|Warenkorb/i);
   }
+});
+
+test('an: Kein Satz sagt noch, dass hier niemand Geld verdienen will', () => {
+  const alt = ['Ohne Gewinn', 'kein Geschäft', 'Geld verdienen soll es nicht', 'kein Vertrieb', 'Kein Gewinn', 'Gewinn für den Anbieter'];
+  for (const satz of alt) {
+    assert.deepEqual(Object.keys(seite.an.html).filter((d) => seite.an.html[d].includes(satz)), [], satz);
+    assert.ok(Object.values(seite.aus.html).some((h) => h.includes(satz)), `aus bleibt, wie es ist: ${satz}`);
+  }
+  assert.ok(!seite.an.html['index.html'].includes('Kostenlos, ohne Gewinn'));
+  for (const d of ['index.html', 'motivation/index.html']) assert.match(seite.an.html[d], /Später möchte ich mit Schulungen für Einrichtungen Geld verdienen/, d);
+});
+
+test('an: Drucken gehört dazu, und alle Gefahren aus dem Shop stehen da', async () => {
+  const html = seite.an.html['shop/index.html'];
+  assert.match(html, /Druck die Fotos klein aus\. Kleb sie auf das Blatt\./);
+  for (const g of ['Herd und heißes Wasser', 'scharfe Messer', 'Medikamente', 'gefährliche Reinigungsmittel', 'Maschinen']) assert.ok(html.includes(`>${g}</li>`), g);
+  for (const d of ['index.html', 'shop/index.html']) {
+    assert.match(seite.an.html[d], /Ein Drucker druckt das Foto klein auf Papier/, d);
+    assert.match(seite.an.html[d], /Druck die Vorlage aus und deine Fotos klein dazu/, d);
+  }
+});
+
+test('Untertitel: Der Stift schreibt, während „Schreib einen Satz dazu“ zu sehen ist', async () => {
+  const stelle = new TextDecoder().decode(await liesDatei('shop-werbevideo.de.vtt')).split('\n\n').find((x) => x.includes('[Ein Stift schreibt]'));
+  assert.match(stelle, /Schreib einen/);
 });
 
 test('Korrekturen gibt es in beiden Stellungen', () => {

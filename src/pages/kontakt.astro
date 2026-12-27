@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Icon from '../components/Icon.astro';
+import { geld } from '../data/geld.mjs';
 
 const channels = [
   { icon: 'mail', label: 'E-Mail', handle: 'Heruth@eyespec-faw.de', href: 'mailto:Heruth@eyespec-faw.de', ext: false },
@@ -85,7 +86,7 @@ const channels = [
         </div>
         <div class="mt-6 rounded-2xl border border-line bg-grass-soft p-5 text-lg text-ink">
           <span class="inline-flex items-center gap-2 font-semibold text-grass"><Icon name="heart" class="h-5 w-5" /> Ein Herzensprojekt</span>
-          <p class="mt-1 text-base text-muted">Ich antworte persönlich, kein Vertrieb, kein Newsletter.</p>
+          <p class="mt-1 text-base text-muted">{geld.kontakt}</p>
         </div>
       </aside>
     </div>
