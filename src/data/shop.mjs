@@ -15,7 +15,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 /** @type {'aus' | 'an'} */
-export const SCHALTER = 'aus';
+export const SCHALTER = 'an';
 
 /**
  * Nur zum Ansehen und Testen: `SHOP_PROBE=an npm run build` baut nach dist-probe-an/.
