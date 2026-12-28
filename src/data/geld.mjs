@@ -6,7 +6,7 @@
 import { probe, shopAn } from './shop.mjs';
 
 /** @type {'aus' | 'an'} Vor dem ersten Brief auf „an“ stellen. */
-export const GELD = 'aus';
+export const GELD = 'an';
 
 const aus = {
   kurz: { t: 'Ohne Gewinn', d: 'Ein Herzensprojekt, kein Geschäft.' },
