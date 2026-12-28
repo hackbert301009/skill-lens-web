@@ -1,0 +1,83 @@
+---
+// Der Film zum Shop. Er startet nie von allein. Das Video lädt erst beim Abspielen,
+// das Standbild erst, wenn der Film fast zu sehen ist.
+import { FILM, dateiUrl } from '../data/shop.mjs';
+
+const breit = { video: dateiUrl(FILM.breit.video), bild: dateiUrl(FILM.breit.bild) };
+const quadrat = { video: dateiUrl(FILM.quadrat.video), bild: dateiUrl(FILM.quadrat.bild) };
+
+const beschreibung = [
+  'Der Film ist gezeichnet. Niemand spricht. Es läuft ruhige Musik.',
+  'Ein Teller steht auf einem Tisch. Ein Handy macht ein Foto von dem Teller. Ein Drucker druckt das Foto klein auf Papier. Im Bild steht: „Mach deine eigene Anleitung mit Fotos.“',
+  'Auf einer blauen Unterlage liegt ein Blatt Papier. Es ist die leere Vorlage. Oben auf dem Blatt steht: „Aufgabe: Tisch decken“. Darunter sind Felder für Fotos, Linien zum Schreiben und Kästchen zum Abhaken. Ein Klebestift streicht über das erste Feld. Eine Hand legt das Foto hinein. Im Bild steht: „Kleb ein Foto auf.“',
+  'Ein Stift schreibt neben das Foto: „Stell den Teller auf den Tisch, vor den Stuhl.“ Im Bild steht: „Schreib einen Satz dazu.“',
+  'Drei weitere Fotos kommen auf das Blatt. Sie zeigen Gabel, Löffel und Glas. Neben jedem Foto steht ein Satz. Im Bild steht: „Ein Foto für jeden Schritt.“',
+  'Jetzt liegt neben dem Blatt ein rotes Tischtuch. Eine Hand stellt den Teller hin. Auf dem Blatt kommt ein Haken in das erste Kästchen. Dann kommen Gabel, Löffel und Glas, jedes Mal mit einem Haken und einem Ton. Im Bild steht: „Dann geht es Schritt für Schritt.“',
+  'Aus einem Drucker kommt eine neue, leere Vorlage. Im Bild steht: „Die leere Vorlage ist gratis. Zum Ausdrucken. Ohne Konto.“',
+  'Die Kamera fährt zurück. Man sieht ein Schaufenster mit einer rot-weißen Markise. Darin liegen drei Seiten der leeren Vorlage. Auf dem Schild über dem Fenster steht die Adresse: shop.skill-lens.de. Darunter steht: „Hol dir die Vorlage. Gratis.“ Eine Hand holt sich das Blatt in der Mitte.',
+];
+---
+
+<div>
+  <div class="overflow-hidden rounded-[2rem]" style="box-shadow: var(--shadow-lift)">
+    <video
+      class="shop-film block aspect-square w-full bg-[#2b3990] sm:aspect-video"
+      controls
+      playsinline
+      preload="none"
+      width="1920"
+      height="1080"
+      data-bild-breit={breit.bild}
+      data-bild-quadrat={quadrat.bild}
+      aria-label="Film: Mach deine eigene Anleitung mit Fotos"
+    >
+      <source src={quadrat.video} type="video/mp4" media="(max-width: 39.99rem)" />
+      <source src={breit.video} type="video/mp4" />
+      <track kind="captions" srclang="de" label="Deutsch" src={dateiUrl(FILM.untertitel)} />
+      Dein Browser kann den Film leider nicht abspielen.
+      <a href={breit.video}>Film direkt laden</a>.
+    </video>
+    {/* Ohne JavaScript setzt niemand das Standbild. Dann gilt dieses Video, immer im Querformat. */}
+    <noscript>
+      <style is:inline>.shop-film { display: none; }</style>
+      <video class="block aspect-video w-full bg-[#2b3990]" controls playsinline preload="none" poster={breit.bild} aria-label="Film: Mach deine eigene Anleitung mit Fotos">
+        <source src={breit.video} type="video/mp4" />
+        <track kind="captions" srclang="de" label="Deutsch" src={dateiUrl(FILM.untertitel)} />
+      </video>
+    </noscript>
+  </div>
+  <p class="mt-4 text-lg text-muted">Du brauchst einen Drucker: Druck die Vorlage aus und deine Fotos klein dazu.</p>
+  <p class="mt-3 text-lg text-muted">
+    Der Film dauert 35 Sekunden. Er hat Musik, aber keine Stimme. Untertitel kannst du im Film einschalten.
+    <span class="hidden motion-reduce:inline">Willst du keine bewegten Bilder? Unten steht alles als Text.</span>
+  </p>
+  <details class="card mt-4 px-5 py-2">
+    <summary class="cursor-pointer py-2.5 font-display text-lg font-bold text-ink">Den Film als Text lesen</summary>
+    <div class="flex flex-col gap-3 pb-4 pt-1 text-lg text-muted">
+      {beschreibung.map((satz) => <p>{satz}</p>)}
+    </div>
+  </details>
+</div>
+
+<script>
+  const klein = matchMedia('(max-width: 39.99rem)');
+  const filme = document.querySelectorAll<HTMLVideoElement>('.shop-film');
+  const zeigeBild = (film: HTMLVideoElement) => {
+    film.poster = (klein.matches ? film.dataset.bildQuadrat : film.dataset.bildBreit) ?? '';
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (eintraege) => {
+        for (const e of eintraege) {
+          if (!e.isIntersecting) continue;
+          io.unobserve(e.target);
+          zeigeBild(e.target as HTMLVideoElement);
+        }
+      },
+      { rootMargin: '600px 0px' },
+    );
+    filme.forEach((film) => io.observe(film));
+  } else {
+    filme.forEach(zeigeBild);
+  }
+</script>

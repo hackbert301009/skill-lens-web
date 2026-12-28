@@ -2,11 +2,12 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Icon from '../components/Icon.astro';
+import { geld } from '../data/geld.mjs';
 
 const values = [
   { icon: 'heart', title: 'Aus tiefem Herzen entstanden', text: 'Die App wurde für Menschen mit Lernschwierigkeiten gemacht, nicht für einen Markt. Ob sie wirklich hilft, muss sich erst im Alltag zeigen.' },
   { icon: 'github', title: 'Offene Technik', text: 'Skill-Lens baut auf Open-Source-Werkzeugen auf und steht unter der Apache-Lizenz 2.0. Der Quellcode der App ist zurzeit noch nicht öffentlich.' },
-  { icon: 'shield', title: 'Kein Gewinn', text: 'Die App ist kostenlos. Eine Cloud-Version gibt es nicht. Käme sie einmal, würde sie nur die echten Serverkosten decken.' },
+  { icon: 'shield', title: geld.wert, text: 'Die App ist kostenlos. Eine Cloud-Version gibt es nicht. Käme sie einmal, würde sie nur die echten Serverkosten decken.' },
   { icon: 'star', title: 'Ohne Vergleich, ohne Druck', text: 'Jede Person übt in ihrem eigenen Tempo. Kein Wettbewerb, nur der eigene Fortschritt und viel Ermutigung.' },
 ];
 ---
@@ -15,8 +16,8 @@ const values = [
   <PageHeader
     eyebrow="Warum es das gibt"
     icon="heart"
-    title="Ein Herzensprojekt, kein Geschäft"
-    lead="Skill-Lens soll Menschen mehr Selbstständigkeit geben. Geld verdienen soll es nicht."
+    title={geld.titel}
+    lead={`Skill-Lens soll Menschen mehr Selbstständigkeit geben. ${geld.motivation}`}
   />
 
   <!-- STORY -->

@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
+import { shopAn } from '../data/shop.mjs';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
@@ -11,10 +12,13 @@ const links = [
   { href: '/erfolgsgeschichten', label: 'Beispiele' },
   { href: '/fuer-wen', label: 'Für wen' },
   { href: '/download', label: 'App holen' },
+  ...(shopAn ? [{ href: '/shop', label: 'Shop' }] : []),
   { href: '/motivation', label: 'Motivation' },
   { href: '/blog', label: 'Blog' },
   { href: '/open-source', label: 'Open Source' },
 ];
+// Mit dem Shop ist die breite Leiste bei 1280 px voll. Dann entfällt dort „Start“: Das Logo daneben führt auch hin.
+const breiteLinks = shopAn ? links.filter((l) => l.href !== '/') : links;
 ---
 
 <header class="sticky top-0 z-40 flex max-h-dvh flex-col border-b border-line bg-paper/85 backdrop-blur">
@@ -23,7 +27,7 @@ const links = [
 
     <div class="hidden items-center gap-1 xl:flex">
       {
-        links.map((l) => (
+        breiteLinks.map((l) => (
           <a
             href={l.href}
             aria-current={isActive(l.href) ? 'page' : undefined}

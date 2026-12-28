@@ -1,0 +1,88 @@
+---
+// /shop, die kurze Seite zum Shop. Es gibt sie nur, wenn der Schalter in src/data/shop.mjs an ist.
+// Hier nur Hinweise: keine Preise, kein Bestellen.
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import ShopFilm from '../components/ShopFilm.astro';
+import { BLATT, dateiUrl, SHOP, shopAn, VORLAGE } from '../data/shop.mjs';
+
+export function getStaticPaths() {
+  return shopAn ? [{ params: { shop: 'shop' } }] : [];
+}
+
+const schritte = [
+  { titel: 'Fotos machen', text: 'Mach ein Foto für jeden Schritt. Fotografier keine Gesichter.' },
+  { titel: 'Fotos drucken und einkleben', text: 'Druck die Fotos klein aus. Kleb sie auf das Blatt.' },
+  { titel: 'Sätze schreiben', text: 'Schreib zu jedem Foto einen kurzen Satz.' },
+];
+// Wie im Shop: `gefahren` in src/data/artikel.ts. Ändert sich dort etwas, dann auch hier.
+const gefahren = ['Herd und heißes Wasser', 'scharfe Messer', 'Medikamente', 'gefährliche Reinigungsmittel', 'Maschinen'];
+const fragen = [
+  { frage: 'Kostet das etwas?', antwort: 'Nein. Alles im Gratis-Regal kostet nichts. Du brauchst auch kein Konto.' },
+  { frage: 'Brauche ich dafür die App?', antwort: 'Nein. Die Blätter gehen ohne App. Und die App geht ohne die Blätter.' },
+  { frage: 'Welche Aufgaben passen?', antwort: 'Nimm nur ungefährliche Aufgaben. Diese Dinge kommen nicht vor:', liste: gefahren },
+  { frage: 'Hat jemand die Vorlage geprüft?', antwort: 'Noch nicht. Menschen mit Lernschwierigkeiten haben sie noch nicht geprüft.' },
+];
+---
+
+<Base title="Der Shop · Skill-Lens" description="Im Shop von Skill-Lens liegt das Gratis-Regal. Dort gibt es die leere Vorlage für eigene Anleitungen mit Fotos. Gratis und ohne Konto.">
+  <PageHeader eyebrow="Blätter zum Ausdrucken" icon="book" title="Der Shop von Skill-Lens" lead="Dort steht das Gratis-Regal. Darin liegt die leere Vorlage für deine eigene Anleitung." />
+
+  <section class="mx-auto grid max-w-5xl items-center gap-10 px-5 py-10 md:grid-cols-[2fr_3fr] md:gap-14">
+    <img
+      src={dateiUrl(BLATT)}
+      width="720"
+      height="1020"
+      alt="Seite 1 der leeren Vorlage: sechs nummerierte Zeilen, jede mit Platz für ein Foto, Schreiblinien und einem Kästchen."
+      class="mx-auto w-full max-w-64 rounded-md border border-line-strong md:max-w-none"
+      style="box-shadow: var(--shadow-lift)"
+    />
+    <div>
+      <h2 class="text-3xl sm:text-4xl">So machst du eine Anleitung</h2>
+      <ol class="mt-6 flex flex-col gap-5">
+        {schritte.map((s, i) => (
+          <li class="flex items-start gap-4">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand font-display text-xl font-bold text-white" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3 class="text-xl">{s.titel}</h3>
+              <p class="mt-1 text-lg text-muted">{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={VORLAGE} class="btn btn-primary">Leere Vorlage ansehen <Icon name="arrow" class="h-5 w-5" /></a>
+        <a href={SHOP} class="btn btn-secondary">Zum Shop</a>
+      </div>
+      <p class="mt-4 text-base text-muted">Beide Knöpfe führen zu einer anderen Seite von mir: shop.skill-lens.de</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-5 py-12">
+    <h2 class="mb-6 text-3xl sm:text-4xl">Der Film dazu</h2>
+    <ShopFilm />
+  </section>
+
+  <section class="mx-auto max-w-5xl px-5 py-12">
+    <h2 class="text-3xl sm:text-4xl">Gut zu wissen</h2>
+    <div class="mt-8 grid gap-x-12 gap-y-8 md:grid-cols-2">
+      {fragen.map((f) => (
+        <div>
+          <h3 class="text-xl">{f.frage}</h3>
+          <p class="mt-2 text-lg text-muted">{f.antwort}</p>
+          {f.liste && <ul class="mt-2 list-disc pl-6 text-lg text-muted">{f.liste.map((x) => <li>{x}</li>)}</ul>}
+        </div>
+      ))}
+    </div>
+    <p class="mt-8 text-lg">Fehler in den Blättern stehen auf der Seite <a href="/material/korrekturen" class="font-semibold">Korrekturen</a>.</p>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-5 pt-6">
+    <div class="rounded-[2rem] bg-brand px-6 py-12 text-center text-white">
+      <h2 class="text-3xl text-white sm:text-4xl">Lieber mit dem Handy üben?</h2>
+      <p class="mx-auto mt-4 max-w-xl text-xl text-white/90">Die App zeigt dir jeden Schritt und liest ihn vor. Sie ist kostenlos.</p>
+      <a href="/download" class="btn mt-8 bg-white text-brand-600 hover:bg-white/90">App holen</a>
+    </div>
+  </section>
+</Base>

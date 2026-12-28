@@ -10,7 +10,8 @@
     "prebuild": "node scripts/check-release.mjs",
     "build": "astro build",
     "check:release": "node scripts/check-release.mjs --strict",
-    "test": "node --test scripts/release-regeln.test.mjs",
+    "check:shop": "node scripts/check-shop.mjs",
+    "test": "node --test scripts/release-regeln.test.mjs scripts/shop-schalter.test.mjs scripts/check-shop.test.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
