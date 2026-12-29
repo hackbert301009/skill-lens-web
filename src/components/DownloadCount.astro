@@ -6,8 +6,8 @@ import Icon from './Icon.astro';
 import { BASELINE, BASELINE_SNAPSHOT, fetchDownloadCount, formatCount, RELEASES_URL } from '../data/downloads';
 
 interface Props {
-  /** 'card' = eigener Kasten mit Erklärung, 'chip' = kleine Pille für Listen. */
-  variant?: 'card' | 'chip';
+  /** 'card' = eigener Kasten mit Erklärung, 'chip' = kleine Pille für Listen, 'zeile' = nur Text. */
+  variant?: 'card' | 'chip' | 'zeile';
   class?: string;
 }
 const { variant = 'card', class: cls = '' } = Astro.props;
@@ -23,7 +23,9 @@ const data = {
 };
 ---
 
-{variant === 'chip' ? (
+{variant === 'zeile' ? (
+  <span class={cls} {...data}><span data-dl-value>{formatted}</span> Downloads</span>
+) : variant === 'chip' ? (
   <span class={`chip ${cls}`} {...data}>
     <Icon name="download" class="h-5 w-5 text-brand-600" />
     <span data-dl-value>{formatted}</span> Downloads

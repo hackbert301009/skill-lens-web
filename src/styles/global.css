@@ -31,6 +31,11 @@
   --color-coral: #e5734e; /* warm accent shapes */
   --color-coral-ink: #b64a27; /* AA coral text */
   --color-sun: #f5a524; /* reward yellow */
+  --color-matte: #2c3c92; /* Unterlage hinter Dingen zum Ansehen, wie im Shop */
+  --color-sky: #dfe6ff;
+  --color-honey: #ffedc2;
+  --color-sand: #f3dfd0;
+
   --color-grass: #147a4a; /* AA success text */
   --color-grass-soft: #e6f4ec;
 
@@ -130,7 +135,16 @@
   .btn-secondary:hover { border-color: var(--color-brand); color: var(--color-brand-600); text-decoration: none; }
 
   /* Der blaue Fokusrahmen waere auf Blau unsichtbar */
-  .bg-brand :focus-visible { outline-color: #fff; }
+  :is(.bg-brand, .bg-ink, .matte) :focus-visible { outline-color: #fff; }
+
+  /* Blaue Schneidematte mit Kästchen, wie im Schaufenster vom Shop */
+  .matte {
+    background-color: var(--color-matte);
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
 
   .card {
     background: var(--color-surface);

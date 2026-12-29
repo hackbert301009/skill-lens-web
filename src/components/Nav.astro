@@ -17,11 +17,13 @@ const links = [
   { href: '/blog', label: 'Blog' },
   { href: '/open-source', label: 'Open Source' },
 ];
-// Mit dem Shop ist die breite Leiste bei 1280 px voll. Dann entfällt dort „Start“: Das Logo daneben führt auch hin.
-const breiteLinks = shopAn ? links.filter((l) => l.href !== '/') : links;
+// Die breite Leiste zeigt nur die wichtigsten Seiten. „Start“ ist das Logo, „App holen“ der Knopf rechts.
+// Blog und Open Source stehen im Menü am Handy und im Fuß.
+const nurKlein = ['/', '/download', '/blog', '/open-source'];
+const breiteLinks = [...links.filter((l) => !nurKlein.includes(l.href)), { href: '/kontakt', label: 'Kontakt' }];
 ---
 
-<header class="sticky top-0 z-40 flex max-h-dvh flex-col border-b border-line bg-paper/85 backdrop-blur">
+<header class="sticky top-0 z-40 flex max-h-dvh flex-col border-b border-line bg-surface/95 backdrop-blur">
   <nav class="mx-auto flex w-full max-w-7xl shrink-0 items-center justify-between gap-3 px-5 py-3" aria-label="Hauptnavigation">
     <a href="/" class="shrink-0 rounded-lg" aria-label="Skill-Lens Startseite"><Logo /></a>
 
@@ -32,7 +34,7 @@ const breiteLinks = shopAn ? links.filter((l) => l.href !== '/') : links;
             href={l.href}
             aria-current={isActive(l.href) ? 'page' : undefined}
             class:list={[
-              'whitespace-nowrap rounded-full px-2.5 py-2 font-display font-semibold no-underline transition-colors',
+              'whitespace-nowrap rounded-full px-3.5 py-2 font-display font-semibold no-underline transition-colors',
               isActive(l.href) ? 'bg-brand-soft text-brand-600' : 'text-ink hover:bg-surface-2',
             ]}
           >
@@ -49,7 +51,7 @@ const breiteLinks = shopAn ? links.filter((l) => l.href !== '/') : links;
       >
         <Icon name="book" class="h-5 w-5" /> Einfache Sprache
       </a>
-      <a href="/kontakt" class="btn btn-primary hidden sm:inline-flex">Kontakt</a>
+      <a href="/download" class="btn btn-primary hidden sm:inline-flex">App holen</a>
 
       <button
         id="nav-toggle"

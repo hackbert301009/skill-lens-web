@@ -12,6 +12,8 @@ Live: https://skill-lens.de
 - Tailwind CSS v4
 - Eigenes, barrierefreies Design (WCAG 2.1 AA orientiert): Fokus-Ringe, Skip-Link,
   große Ziele, `prefers-reduced-motion`, No-JS-Fallback
+- Zeichnungen: `src/lib/zeichnungen.mjs`, gezeigt mit `<Zeichnung bild="tisch" />`. Derselbe Stil wie im Shop
+- Vorschaubild beim Teilen: `public/og.png`, gemacht mit `scripts/teilbild.mjs`
 - Schriftarten: Baloo 2 (Anzeige) und Atkinson Hyperlegible (Fließtext)
 
 ## Entwicklung

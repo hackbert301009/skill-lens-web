@@ -1,11 +1,14 @@
 import type Icon from '../components/Icon.astro';
+import type { bilder } from '../lib/zeichnungen.mjs';
+
+type Bild = keyof typeof bilder;
 
 type IconName = Parameters<typeof Icon>[0]['name'];
 
-export const steps: { n: string; icon: IconName; title: string; text: string }[] = [
-  { n: '1', icon: 'tap', title: 'Aufgabe wählen', text: 'Große Kacheln mit Bild und Name. Zum Beispiel Hände waschen oder Tisch decken.' },
-  { n: '2', icon: 'camera', title: 'Schritt für Schritt', text: 'Die App sagt und zeigt, was zu tun ist. Auf Knopfdruck vergleicht die App das Kamerabild mit einem Foto.' },
-  { n: '3', icon: 'star', title: 'Geschafft und gelobt', text: 'Nach jedem Schritt gibt es Lob. Am Ende gibt es einen Sticker zum Sammeln.' },
+export const steps: { n: string; bild: Bild; title: string; text: string }[] = [
+  { n: '1', bild: 'waehlen', title: 'Aufgabe wählen', text: 'Große Kacheln mit Bild und Name. Zum Beispiel Hände waschen oder Tisch decken.' },
+  { n: '2', bild: 'vergleichen', title: 'Schritt für Schritt', text: 'Die App sagt und zeigt, was zu tun ist. Auf Knopfdruck vergleicht die App das Kamerabild mit einem Foto.' },
+  { n: '3', bild: 'sticker', title: 'Geschafft und gelobt', text: 'Nach jedem Schritt gibt es Lob. Am Ende gibt es einen Sticker zum Sammeln.' },
 ];
 
 export const detectFlow: { icon: IconName; title: string; text: string; tone: 'brand' | 'grass' | 'sun' }[] = [
@@ -27,11 +30,11 @@ export const features: { icon: IconName; title: string; text: string }[] = [
   { icon: 'routine', title: 'Tagesplan und Tagebuch', text: 'Mehrere Aufgaben aneinanderreihen, auf Wunsch mit Erinnerung, und Erfolge festhalten.' },
 ];
 
-export const tasks = [
-  { emoji: '🧼', name: 'Hände waschen', meta: '4 Schritte · ca. 6 Min.', cat: 'Bad & Körperpflege' },
-  { emoji: '🍽️', name: 'Tisch decken', meta: '3 Schritte · ca. 5 Min.', cat: 'Küche' },
-  { emoji: '☕', name: 'Kaffee machen', meta: '3 Schritte · ca. 8 Min.', cat: 'Küche' },
-  { emoji: '📷', name: 'Eigene Aufgabe', meta: 'Selbst einlernen', cat: 'Unterwegs & Üben' },
+export const tasks: { bild: Bild; name: string; meta: string; cat: string }[] = [
+  { bild: 'haende', name: 'Hände waschen', meta: '4 Schritte · ca.\u00A06\u00A0Min.', cat: 'Bad & Körperpflege' },
+  { bild: 'tisch', name: 'Tisch decken', meta: '3 Schritte · ca.\u00A05\u00A0Min.', cat: 'Küche' },
+  { bild: 'kaffee', name: 'Kaffee machen', meta: '3 Schritte · ca.\u00A08\u00A0Min.', cat: 'Küche' },
+  { bild: 'eigene', name: 'Eigene Aufgabe', meta: 'Selbst einlernen', cat: 'Unterwegs & Üben' },
 ];
 
 export const editions = [

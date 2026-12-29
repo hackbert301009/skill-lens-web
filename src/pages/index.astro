@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PhoneFrame from '../components/PhoneFrame.astro';
+import Zeichnung from '../components/Zeichnung.astro';
 import { steps, features, tasks, editions } from '../data/site.ts';
 import shotStart from '../assets/shots/shot-start.png';
 import DownloadCount from '../components/DownloadCount.astro';
@@ -9,82 +10,192 @@ import ShopAbschnitt from '../components/ShopAbschnitt.astro';
 import { geld } from '../data/geld.mjs';
 import { shopAn } from '../data/shop.mjs';
 
-const toneClass: Record<string, string> = {
-  grass: 'text-grass bg-grass-soft',
-  brand: 'text-brand-600 bg-brand-soft',
-  sun: 'text-[#8a5300] bg-[#fdf0d6]',
-};
 const homeFeatures = features.slice(0, 6);
+const [lokal, cloud] = editions;
+
+const vorteile = [
+  { zeichen: 'ohneWolke', t: 'Ohne Cloud', d: 'Fotos bleiben auf dem Gerät.' },
+  { zeichen: 'vorlesen', t: 'Vorlesen', d: 'Die Schritte werden vorgelesen.' },
+  { zeichen: 'knopf', t: 'Große Knöpfe', d: 'Klar, ruhig, gut bedienbar.' },
+  { zeichen: 'gratis', ...geld.kurz },
+] as const;
+
+const wege = [
+  { zeichen: 'haus', ton: 'bg-honey', href: '/download', t: 'Für mich und zu Hause', d: 'Lade die App auf ein Android-Gerät. Eine Begleitperson richtet sie mit dir ein.', wort: 'App holen' },
+  { zeichen: 'gruppe', ton: 'bg-sky', href: '/kontakt', t: 'Für Einrichtungen', d: 'Für Werkstätten, Wohngruppen und Förderung. Schreib mir, ich melde mich.', wort: 'Kontakt aufnehmen' },
+] as const;
 ---
 
 <Base>
-  <!-- HERO -->
-  <section class="relative overflow-hidden">
-    <div class="pointer-events-none absolute -right-32 -top-40 h-[32rem] w-[32rem] rounded-full bg-brand-soft" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute right-1/3 top-20 h-24 w-24 rounded-full" style="background: color-mix(in oklab, var(--color-sun) 22%, transparent)" aria-hidden="true"></div>
-
-    <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pt-14 pb-8 lg:grid-cols-[1.1fr_0.9fr] lg:pt-20">
+  <!-- START -->
+  <section class="sl-start overflow-hidden">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 pt-10 pb-12 sm:pt-14 lg:grid-cols-[1fr_1.1fr] lg:gap-14 lg:pb-16">
       <div>
-        <p class="chip">
-          <span class="grid h-5 w-5 place-items-center rounded-full bg-sun text-white"><Icon name="star" class="h-3.5 w-3.5" /></span>
-          Assistenz-App · Einfache Sprache · Läuft ohne Cloud
-        </p>
-
-        <h1 class="mt-6 text-5xl leading-[1.02] sm:text-6xl md:text-7xl">
+        <h1 class="text-[clamp(3rem,14vw,4.25rem)] leading-none xl:text-[5.25rem]">
           Ich schaff <span class="sl-underline">das!</span>
         </h1>
-        <p class="mt-5 text-2xl font-bold text-brand-600" style="font-family: var(--font-display)">
+        <p class="mt-6 font-display text-2xl leading-snug font-bold text-brand-600 sm:text-[1.75rem]">
           Speziell für Menschen mit Lernschwierigkeiten.
         </p>
         <p class="mt-4 max-w-xl text-xl text-muted">
           Skill-Lens erklärt Aufgaben in einfachen Worten und ruhigen Schritten. Mit großen Knöpfen,
           Kamera-Hilfe und viel Ermutigung.
         </p>
-
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="/funktionen" class="btn btn-primary">So funktioniert es <Icon name="arrow" class="h-5 w-5" /></a>
-          <a href="/kontakt" class="btn btn-secondary">Kontakt aufnehmen</a>
-          <a href="/erfolgsgeschichten" class="btn btn-secondary">Beispiele ansehen <Icon name="star" class="h-5 w-5" /></a>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href="/download" class="btn btn-primary btn-gross"><Icon name="download" class="h-5 w-5" /> App holen</a>
+          <a href="/funktionen" class="btn btn-secondary btn-gross">So funktioniert es <Icon name="arrow" class="h-5 w-5" /></a>
         </div>
-
-        <ul class="mt-8 flex flex-wrap gap-3">
-          <li class="chip"><Icon name="voice" class="h-5 w-5 text-brand-600" /> Einfache Sprache</li>
-          <li class="chip"><Icon name="tap" class="h-5 w-5 text-coral-ink" /> Große Knöpfe</li>
-          <li class="chip"><Icon name="report" class="h-5 w-5 text-brand-600" /> Berichte für Betreuende</li>
-          <li><DownloadCount variant="chip" /></li>
-        </ul>
-
-        <p class="mt-6 inline-flex items-center gap-2 rounded-full bg-grass-soft px-4 py-2 font-semibold text-grass">
-          <Icon name="offline" class="h-5 w-5" /> Läuft offline. Keine Cloud für deine Fotos.
-        </p>
+        <p class="mt-5 text-lg text-muted">Kostenlos · Für Android · <DownloadCount variant="zeile" class="whitespace-nowrap" /></p>
       </div>
 
-      <div class="relative mx-auto">
-        <div class="pointer-events-none absolute -inset-6 -z-10 rounded-[3rem] bg-brand-soft" aria-hidden="true"></div>
-        <PhoneFrame src={shotStart} alt="Startbildschirm von Skill-Lens: Frage Was möchtest du heute lernen mit großen Kacheln für Hände waschen, Tisch decken und Kaffee machen." />
-        <div class="absolute -left-4 top-10 chip shadow-lift" style="box-shadow: var(--shadow-lift)">
-          <span class="text-lg" aria-hidden="true">🎉</span> Gut gemacht!
-        </div>
-        <div class="absolute -right-3 bottom-24 chip" style="box-shadow: var(--shadow-lift)">
-          <Icon name="check" class="h-5 w-5 text-grass" /> Schritt 2 von 4
-        </div>
+      <div class="sl-buehne matte">
+        <div class="sl-karte sl-karte-1" aria-hidden="true"><Zeichnung bild="haende" /><span>Hände waschen</span></div>
+        <div class="sl-karte sl-karte-2" aria-hidden="true"><Zeichnung bild="tisch" /><span>Tisch decken</span></div>
+        <PhoneFrame class="sl-handy" src={shotStart} alt="Startbildschirm von Skill-Lens: Frage Was möchtest du heute lernen mit großen Kacheln für Hände waschen, Tisch decken und Kaffee machen." />
       </div>
     </div>
   </section>
 
-  <!-- VIDEO SHOWCASE -->
-  <section class="mx-auto max-w-4xl px-5 pb-14">
-    <div class="reveal mx-auto mb-8 max-w-2xl text-center">
-      <p class="eyebrow mb-3 justify-center"><Icon name="play" class="h-5 w-5" /> Zum Reinschauen</p>
-      <h2 class="text-3xl sm:text-4xl">Skill-Lens in Bewegung</h2>
-      <p class="mt-4 text-xl text-muted">Ein kurzer Rundgang durch die App, bevor du sie selbst ausprobierst.</p>
-      <p class="mt-3 text-lg text-muted">
-        <strong class="text-ink">Das Video ist älter als die heutige App.</strong> Es sagt, die Kamera bestätigt jeden
-        Schritt. Heute vergleicht sie nur mit einem Foto und kann sich irren. Die Cloud aus dem
-        Video gibt es nicht, und der Quellcode ist noch nicht öffentlich.
-      </p>
+  <!-- VORTEILE -->
+  <section class="border-y border-line bg-surface" aria-label="Das Wichtigste in Kürze">
+    <ul class="mx-auto grid max-w-7xl gap-x-8 gap-y-7 px-5 py-10 sm:grid-cols-2 lg:grid-cols-4">
+      {vorteile.map((x) => (
+        <li class="flex items-center gap-4">
+          <Zeichnung zeichen={x.zeichen} class="w-13 shrink-0" />
+          <span><span class="block font-display text-xl leading-tight font-bold">{x.t}</span><span class="text-lg leading-snug text-muted">{x.d}</span></span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- SO GEHT ES -->
+  <section class="mx-auto max-w-7xl px-5 py-16 lg:py-24">
+    <h2 class="reveal text-4xl sm:text-5xl">In drei ruhigen Schritten</h2>
+    <ol class="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
+      {steps.map((s, i) => (
+        <li class="reveal">
+          <div class:list={['overflow-hidden rounded-[1.75rem]', ['bg-honey', 'bg-sky', 'bg-sand'][i]]}><Zeichnung bild={s.bild} /></div>
+          <div class="mt-5 flex items-start gap-4">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full border-[2.5px] border-ink bg-surface font-display text-2xl leading-none font-bold">{s.n}</span>
+            <div>
+              <h3 class="pt-1.5 text-2xl">{s.title}</h3>
+              <p class="mt-2 text-lg text-muted">{s.text}</p>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- AUFGABEN -->
+  <section class="border-y border-line bg-surface">
+    <div class="mx-auto max-w-7xl px-5 py-16 lg:py-24">
+      <div class="reveal max-w-3xl">
+        <h2 class="text-4xl sm:text-5xl">Aufgaben aus dem Alltag</h2>
+        <p class="mt-5 text-xl text-muted">
+          Einmal kurz ein Foto von Seife, Teller & Co. machen, dann sind sie startklar. Und Betreuende können
+          jederzeit eigene Aufgaben anlegen.
+        </p>
+      </div>
+      <ul class="sl-aufgaben mt-10 grid grid-cols-2 gap-4 sm:gap-6 xl:grid-cols-4">
+        {tasks.map((t) => (
+          <li class="reveal overflow-hidden rounded-[1.75rem] border border-line bg-paper">
+            <Zeichnung bild={t.bild} />
+            <div class="p-4 sm:p-6">
+              <h3 class="text-xl sm:text-2xl">{t.name}</h3>
+              <p class="mt-1.5 text-lg text-muted">{t.meta}</p>
+              <p class="mt-3 text-base font-bold text-brand-600">{t.cat}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
-    <div class="reveal overflow-hidden rounded-[2rem]" style="box-shadow: var(--shadow-lift)">
+  </section>
+
+  <!-- WAS DIE APP KANN -->
+  <section class="mx-auto grid max-w-7xl gap-12 px-5 py-16 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-24">
+    <div class="reveal lg:sticky lg:top-28 lg:self-start">
+      <h2 class="text-4xl sm:text-5xl">Hilfe, Schritt für Schritt</h2>
+      <p class="mt-5 text-xl text-muted">Die App sagt an, was dran ist. Tippst du auf „Jetzt prüfen“, schaut sie, ob das Kamerabild zum Foto passt. Das ist eine Hilfe beim Üben, aber kein Beweis, dass ein Schritt gelungen ist.</p>
+      <a href="/funktionen" class="btn btn-secondary mt-8">Alle Funktionen ansehen <Icon name="arrow" class="h-5 w-5" /></a>
+    </div>
+    <ul class="grid gap-x-10 gap-y-9 sm:grid-cols-2">
+      {homeFeatures.map((f) => (
+        <li class="reveal border-t-[2.5px] border-ink pt-5">
+          <h3 class="flex items-start gap-3 text-xl"><Icon name={f.icon} class="h-6 w-6 shrink-0 text-brand-600" /> {f.title}</h3>
+          <p class="mt-2 text-lg text-muted">{f.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- FÜR WEN -->
+  <section class="mx-auto max-w-7xl px-5 pb-16 lg:pb-24">
+    <div class="reveal flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
+      <h2 class="text-4xl sm:text-5xl">Für wen ist das?</h2>
+      <a href="/fuer-wen" class="py-2 text-lg font-bold underline">Mehr dazu, für wen Skill-Lens ist</a>
+    </div>
+    <ul class="mt-10 grid gap-6 md:grid-cols-2">
+      {wege.map((w) => (
+        <li class:list={['reveal sl-weg relative flex flex-col items-start gap-5 rounded-[1.75rem] p-7 sm:flex-row sm:p-9', w.ton]}>
+          <Zeichnung zeichen={w.zeichen} class="w-20 shrink-0" />
+          <div>
+            <h3 class="text-2xl sm:text-3xl"><a href={w.href} class="sl-ganz text-ink no-underline">{w.t}</a></h3>
+            <p class="mt-3 text-xl text-ink">{w.d}</p>
+            <span class="mt-5 inline-flex items-center gap-2 font-display text-xl font-bold text-brand-600" aria-hidden="true">{w.wort} <Icon name="arrow" class="h-5 w-5" /></span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {shopAn && <ShopAbschnitt />}
+
+  <!-- WAS ES HEUTE GIBT -->
+  <section class="border-t border-line">
+    <div class="mx-auto max-w-7xl px-5 py-16 lg:py-24">
+      <h2 class="reveal text-4xl sm:text-5xl">Was es heute gibt, und was nicht</h2>
+      <div class="mt-10 grid items-start gap-6 lg:grid-cols-[7fr_5fr]">
+        <article class="reveal rounded-[1.75rem] border-[2.5px] border-ink bg-surface p-7 sm:p-10">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <h3 class="text-3xl">{lokal.name}</h3>
+            <p class="font-display text-3xl font-bold">{lokal.price}</p>
+          </div>
+          <p class="mt-3 text-xl text-muted">{lokal.lead}</p>
+          <ul class="mt-6 space-y-3">
+            {lokal.items.map((i) => (
+              <li class="flex items-start gap-3 text-lg"><Icon name="check" class="mt-1 h-6 w-6 shrink-0 text-grass" /> {i}</li>
+            ))}
+          </ul>
+          <p class="mt-6 border-t border-line pt-5 text-lg text-muted">{lokal.note}</p>
+          <a href="/download" class="btn btn-primary mt-7"><Icon name="download" class="h-5 w-5" /> App holen</a>
+        </article>
+        <article class="reveal rounded-[1.75rem] border-2 border-dashed border-[#7b83a3] p-7 sm:p-10">
+          <h3 class="text-2xl">{cloud.name}</h3>
+          <p class="mt-2 font-display text-xl font-bold text-brand-600">{cloud.price}. {cloud.tag}.</p>
+          <p class="mt-3 text-lg text-muted">{cloud.lead}</p>
+          <ul class="mt-4 list-disc space-y-2 pl-5 text-lg text-muted">
+            {cloud.items.map((i) => <li>{i}</li>)}
+          </ul>
+          <p class="mt-5 border-t border-line pt-5 text-base text-muted">{cloud.note}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÄLTERES VIDEO -->
+  <section class="border-y border-line bg-surface">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 lg:grid-cols-[5fr_7fr] lg:gap-16">
+      <div class="reveal">
+        <h2 class="text-3xl sm:text-4xl">Skill-Lens in Bewegung</h2>
+        <p class="mt-4 text-xl text-muted">Ein kurzer Rundgang durch die App, bevor du sie selbst ausprobierst.</p>
+        <p class="mt-4 text-lg text-muted">
+          <strong class="text-ink">Das Video ist älter als die heutige App.</strong> Es sagt, die Kamera bestätigt jeden
+          Schritt. Heute vergleicht sie nur mit einem Foto und kann sich irren. Die Cloud aus dem
+          Video gibt es nicht, und der Quellcode ist noch nicht öffentlich.
+        </p>
+      </div>
+      <div class="reveal overflow-hidden rounded-[1.75rem]" style="box-shadow: var(--shadow-lift)">
       <video
         class="block aspect-video w-full bg-[#0e1330]"
         controls
@@ -97,157 +208,83 @@ const homeFeatures = features.slice(0, 6);
         Dein Browser kann das Video leider nicht abspielen.
         <a href="/media/skill-lens-demo.mp4" class="font-semibold text-brand-600">Video direkt herunterladen</a>.
       </video>
-    </div>
-  </section>
-
-  <!-- TRUST STRIP -->
-  <section class="mx-auto max-w-6xl px-5 py-10">
-    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {[
-        { icon: 'offline', t: 'Ohne Cloud', d: 'Fotos bleiben auf dem Gerät.' },
-        { icon: 'voice', t: 'Vorlesen', d: 'Die Schritte werden vorgelesen.' },
-        { icon: 'tap', t: 'Große Knöpfe', d: 'Klar, ruhig, gut bedienbar.' },
-        { icon: 'heart', ...geld.kurz },
-      ].map((x) => (
-        <li class="card reveal flex items-start gap-4 p-5">
-          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand-600"><Icon name={x.icon as any} class="h-6 w-6" /></span>
-          <span><span class="block font-display text-lg font-bold">{x.t}</span><span class="text-base text-muted">{x.d}</span></span>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <!-- HOW IT WORKS -->
-  <section class="mx-auto max-w-6xl px-5 py-16">
-    <div class="reveal mx-auto mb-12 max-w-2xl text-center">
-      <p class="eyebrow mb-3 justify-center"><Icon name="steps" class="h-5 w-5" /> So einfach geht es</p>
-      <h2 class="text-3xl sm:text-4xl">In drei ruhigen Schritten</h2>
-    </div>
-    <ol class="grid gap-6 md:grid-cols-3">
-      {steps.map((s) => (
-        <li class="card reveal p-7">
-          <div class="mb-5 flex items-center gap-3">
-            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand text-white font-display text-xl font-bold">{s.n}</span>
-            <Icon name={s.icon} class="h-7 w-7 text-brand-600" />
-          </div>
-          <h3 class="text-xl">{s.title}</h3>
-          <p class="mt-2 text-lg text-muted">{s.text}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <!-- FEATURES -->
-  <section class="border-y border-line bg-surface">
-    <div class="mx-auto max-w-6xl px-5 py-16">
-      <div class="reveal mb-12 max-w-2xl">
-        <p class="eyebrow mb-3"><Icon name="lens" class="h-5 w-5" /> Was die App kann</p>
-        <h2 class="text-3xl sm:text-4xl">Hilfe, Schritt für Schritt</h2>
-        <p class="mt-4 text-xl text-muted">Die App sagt an, was dran ist. Tippst du auf „Jetzt prüfen“, schaut sie, ob das Kamerabild zum Foto passt. Das ist eine Hilfe beim Üben, aber kein Beweis, dass ein Schritt gelungen ist.</p>
-      </div>
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {homeFeatures.map((f) => (
-          <article class="reveal rounded-2xl border border-line bg-paper p-6">
-            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand-soft text-brand-600"><Icon name={f.icon} class="h-6 w-6" /></span>
-            <h3 class="mt-4 text-xl">{f.title}</h3>
-            <p class="mt-2 text-lg text-muted">{f.text}</p>
-          </article>
-        ))}
-      </div>
-      <div class="mt-10">
-        <a href="/funktionen" class="btn btn-secondary">Alle Funktionen ansehen <Icon name="arrow" class="h-5 w-5" /></a>
       </div>
     </div>
   </section>
 
-  <!-- BUILT-IN TASKS -->
-  <section class="mx-auto max-w-6xl px-5 py-16">
-    <div class="reveal mb-10 max-w-2xl">
-      <p class="eyebrow mb-3"><Icon name="check" class="h-5 w-5" /> Schon dabei</p>
-      <h2 class="text-3xl sm:text-4xl">Aufgaben aus dem Alltag</h2>
-      <p class="mt-4 text-xl text-muted">
-        Einmal kurz ein Foto von Seife, Teller & Co. machen, dann sind sie startklar. Und Betreuende können
-        jederzeit eigene Aufgaben anlegen.
+  <!-- WARUM -->
+  <section class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:gap-16 lg:py-24">
+    <div class="reveal overflow-hidden rounded-[1.75rem] bg-honey pt-8"><Zeichnung bild="arbeitstisch" /></div>
+    <div>
+      <h2 class="reveal text-4xl sm:text-5xl">{geld.titel}</h2>
+      <p class="reveal mt-5 text-xl text-muted">
+        Skill-Lens soll Menschen mehr Selbstständigkeit geben. Ob das gelingt, ist noch nicht untersucht. Jede Person
+        übt im eigenen Tempo. Ohne Vergleich, ohne Druck.
       </p>
-    </div>
-    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {tasks.map((t) => (
-        <li class="card reveal flex flex-col items-start gap-3 p-6">
-          <span class="grid h-16 w-16 place-items-center rounded-2xl bg-surface-2 text-4xl" aria-hidden="true">{t.emoji}</span>
-          <span class="font-display text-xl font-bold">{t.name}</span>
-          <span class="text-base text-muted">{t.meta}</span>
-          <span class="mt-1 rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand-600">{t.cat}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  {shopAn && <ShopAbschnitt />}
-
-  <!-- EDITIONS -->
-  <section class="border-y border-line bg-surface">
-    <div class="mx-auto max-w-5xl px-5 py-16">
-      <div class="reveal mb-10 text-center">
-        <p class="eyebrow mb-3 justify-center"><Icon name="heart" class="h-5 w-5" /> {geld.zeile}</p>
-        <h2 class="text-3xl sm:text-4xl">Was es heute gibt, und was nicht</h2>
+      {geld.zusatz && <p class="reveal mt-4 text-xl text-muted">{geld.zusatz}</p>}
+      <div class="reveal mt-8 flex flex-wrap gap-3">
+        <a href="/motivation" class="btn btn-secondary">Die Geschichte lesen <Icon name="arrow" class="h-5 w-5" /></a>
+        <a href="/open-source" class="btn btn-secondary"><Icon name="github" class="h-5 w-5" /> Open Source</a>
       </div>
-      <div class="grid gap-6 md:grid-cols-2">
-        {editions.map((e) => (
-          <article class:list={['reveal rounded-2xl border-2 bg-paper p-7', e.tone === 'brand' ? 'border-brand' : 'border-line']}>
-            <div class="flex items-center justify-between">
-              <h3 class="text-2xl">{e.name}</h3>
-              <span class={`rounded-full px-3 py-1 text-sm font-bold ${toneClass[e.tone]}`}>{e.tag}</span>
-            </div>
-            <p class="mt-2 font-display text-3xl font-bold text-ink">{e.price}</p>
-            <p class="mt-2 text-lg text-muted">{e.lead}</p>
-            <ul class="mt-5 space-y-2.5">
-              {e.items.map((i) => (
-                <li class="flex items-start gap-2.5 text-lg">{e.tone === 'brand' ? <span class="w-5 shrink-0 text-center text-muted" aria-hidden="true">·</span> : <Icon name="check" class="mt-1 h-5 w-5 shrink-0 text-grass" />} {i}</li>
-              ))}
-            </ul>
-            <p class="mt-5 border-t border-line pt-4 text-base text-muted">{e.note}</p>
-          </article>
-        ))}
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="mx-auto max-w-7xl px-5">
+    <div class="reveal matte flex flex-col items-start gap-8 rounded-[2rem] p-8 text-white sm:p-12 lg:flex-row lg:items-center lg:justify-between lg:p-16">
+      <div>
+        <h2 class="text-4xl text-white sm:text-5xl">Interesse für eure Einrichtung?</h2>
+        <p class="mt-4 max-w-2xl text-xl text-white">
+          Für Werkstätten, Wohngruppen, Familien und Förderung. Schreib mir, ich melde mich.
+        </p>
       </div>
-      <p class="reveal mx-auto mt-8 max-w-2xl text-center text-lg text-muted">
-        <span class="text-xl" aria-hidden="true">💛</span> Laden kannst du heute nur die lokale Version. Sie kostet nichts.
-      </p>
-    </div>
-  </section>
-
-  <!-- MOTIVATION TEASER -->
-  <section class="mx-auto max-w-4xl px-5 py-20 text-center">
-    <p class="eyebrow mb-3 justify-center"><Icon name="heart" class="h-5 w-5" /> Warum es das gibt</p>
-    <h2 class="reveal text-3xl sm:text-4xl">{geld.titel}</h2>
-    <p class="reveal mx-auto mt-5 max-w-2xl text-xl text-muted">
-      Skill-Lens soll Menschen mehr Selbstständigkeit geben. Ob das gelingt, ist noch nicht untersucht. Jede Person
-      übt im eigenen Tempo. Ohne Vergleich, ohne Druck.
-    </p>
-    {geld.zusatz && <p class="reveal mx-auto mt-4 max-w-2xl text-xl text-muted">{geld.zusatz}</p>}
-    <div class="reveal mt-8 flex flex-wrap justify-center gap-3">
-      <a href="/motivation" class="btn btn-secondary">Die Geschichte lesen <Icon name="arrow" class="h-5 w-5" /></a>
-      <a href="/open-source" class="btn btn-secondary"><Icon name="github" class="h-5 w-5" /> Open Source</a>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="mx-auto max-w-5xl px-5 pb-8">
-    <div class="reveal rounded-[2rem] bg-brand px-6 py-14 text-center text-white">
-      <h2 class="text-3xl text-white sm:text-4xl">Interesse für eure Einrichtung?</h2>
-      <p class="mx-auto mt-4 max-w-xl text-xl text-white/90">
-        Für Werkstätten, Wohngruppen, Familien und Förderung. Schreib mir, ich melde mich.
-      </p>
-      <a href="/kontakt" class="btn mt-8 bg-white text-brand-600 hover:bg-white/90">Kontakt aufnehmen</a>
+      <a href="/kontakt" class="btn btn-gross shrink-0 bg-white text-brand-600 hover:bg-brand-soft">Kontakt aufnehmen</a>
     </div>
   </section>
 </Base>
 
 <style>
+  .sl-start {
+    background:
+      radial-gradient(38rem 30rem at 100% 0%, color-mix(in oklab, var(--color-honey) 85%, transparent), transparent),
+      radial-gradient(34rem 30rem at 0% 60%, color-mix(in oklab, var(--color-sky) 65%, transparent), transparent);
+  }
+  /* Der Strich liegt als Hintergrund hinter dem Wort, so kann er nicht verrutschen. */
   .sl-underline {
-    position: relative; color: var(--color-coral-ink);
+    color: var(--color-coral-ink);
+    background: linear-gradient(#fbcf83, #fbcf83) 0 78% / 100% 0.2em no-repeat;
   }
-  .sl-underline::after {
-    content: ''; position: absolute; left: -2%; right: -2%; bottom: 0.08em; height: 0.28em;
-    background: color-mix(in oklab, var(--color-sun) 60%, transparent); z-index: -1; border-radius: 999px;
+  .btn-gross { min-height: 3.5rem; padding-inline: 1.9rem; font-size: 1.2rem; }
+
+  .sl-buehne { position: relative; height: 26rem; border-radius: 2rem; overflow: hidden; box-shadow: var(--shadow-lift); }
+  .sl-buehne :global(.sl-handy) { position: absolute; top: 2rem; left: 50%; width: 15rem; transform: translateX(-50%); }
+  .sl-karte {
+    display: none; position: absolute; width: 13.5rem; padding: 0.6rem 0.6rem 0.5rem; border-radius: 1rem;
+    background: #fff; color: var(--color-ink); font: 700 1.15rem/1.5 var(--font-display); text-align: center;
+    box-shadow: 0 14px 30px rgba(10, 16, 50, 0.35);
   }
+  .sl-karte :global(svg) { border-radius: 0.6rem; margin-bottom: 0.35rem; }
+  @media (min-width: 40rem) {
+    .sl-buehne { height: 34rem; }
+    .sl-buehne :global(.sl-handy) { top: 2.75rem; left: 2.5rem; width: 19rem; transform: none; }
+    .sl-karte { display: block; }
+    .sl-karte-1 { right: 2.25rem; top: 3.5rem; transform: rotate(3deg); }
+    .sl-karte-2 { right: 3rem; top: 18.5rem; transform: rotate(-3deg); }
+  }
+  @media (min-width: 64rem) and (max-width: 79.99rem) {
+    .sl-buehne :global(.sl-handy) { left: 1.5rem; width: 16rem; }
+    .sl-karte { width: 10.5rem; }
+    .sl-karte-1 { right: 1.25rem; }
+    .sl-karte-2 { right: 1.5rem; top: 17rem; }
+  }
+
+  /* Alle vier Bilder gleich hoch */
+  .sl-aufgaben :global(svg) { aspect-ratio: 4 / 3; }
+
+  /* Die ganze Fläche ist der Link */
+  .sl-ganz::after { content: ''; position: absolute; inset: 0; border-radius: 1.75rem; }
+  .sl-ganz:focus-visible { outline: none; }
+  .sl-ganz:focus-visible::after { outline: 4px solid var(--color-brand); outline-offset: 3px; }
+  .sl-weg { transition: box-shadow 0.2s var(--ease), opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+  .sl-weg:hover { box-shadow: var(--shadow-lift); }
 </style>

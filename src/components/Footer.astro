@@ -33,14 +33,14 @@ const cols = [
 ];
 ---
 
-<footer class="mt-24 border-t border-line bg-surface">
-  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+<footer class="mt-24 bg-ink text-white">
+  <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
     <div>
-      <Logo />
-      <p class="mt-4 max-w-xs text-base text-muted">
+      <Logo hell />
+      <p class="mt-4 max-w-xs text-base text-white/85">
         Assistenz-App in einfacher Sprache. Alltag lernen, Schritt für Schritt, selbst geschafft.
       </p>
-      <p class="mt-4 inline-flex items-center gap-2 rounded-full bg-grass-soft px-3 py-1.5 text-sm font-semibold text-grass">
+      <p class="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-sm font-semibold text-white">
         <Icon name="offline" class="h-4 w-4" /> Ohne Cloud. Fotos bleiben auf dem Gerät.
       </p>
     </div>
@@ -48,11 +48,11 @@ const cols = [
     {
       cols.map((c) => (
         <nav aria-label={c.title}>
-          <h2 class="mb-3 font-display text-sm font-bold uppercase tracking-wide text-faint">{c.title}</h2>
+          <h2 class="mb-3 font-display text-lg font-bold text-white">{c.title}</h2>
           <ul>
             {c.links.map((l) => (
               <li>
-                <a href={l.href} class="inline-block py-2 text-ink no-underline hover:text-brand-600 hover:underline">{l.label}</a>
+                <a href={l.href} class="inline-block py-2 text-white/85 no-underline hover:text-white hover:underline">{l.label}</a>
               </li>
             ))}
           </ul>
@@ -61,16 +61,16 @@ const cols = [
     }
   </div>
 
-  <div class="border-t border-line">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 pt-6 pb-20 text-sm text-muted sm:flex-row">
+  <div class="border-t border-white/25">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 pt-6 pb-20 text-base text-white/85 sm:flex-row">
       <p>
-        Ein Projekt von <a href="https://hackbert.org" class="font-semibold text-brand-600">Albert Heruth</a>.
+        Ein Projekt von <a href="https://hackbert.org" class="font-semibold text-white underline">Albert Heruth</a>.
       </p>
       <div class="flex items-center gap-4">
-        <a href="https://github.com/hackbert301009" rel="me noopener" class="inline-flex items-center gap-2 text-ink no-underline hover:text-brand-600">
+        <a href="https://github.com/hackbert301009" rel="me noopener" class="inline-flex items-center gap-2 text-white no-underline hover:underline">
           <Icon name="github" class="h-5 w-5" /> GitHub
         </a>
-        <span class="text-faint">© {new Date().getFullYear()} Skill-Lens</span>
+        <span>© {new Date().getFullYear()} Skill-Lens</span>
       </div>
     </div>
   </div>

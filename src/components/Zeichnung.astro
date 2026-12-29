@@ -1,0 +1,15 @@
+---
+// Eine Zeichnung aus src/lib/zeichnungen.mjs. Reiner Schmuck: Was sie zeigt, steht immer auch als Text daneben.
+import { bilder, zeichen } from '../lib/zeichnungen.mjs';
+interface Props { bild?: keyof typeof bilder; zeichen?: keyof typeof zeichen; class?: string }
+const { bild, zeichen: kleines, class: cls = '' } = Astro.props;
+// „slice“: Bekommt ein Bild ein anderes Seitenverhältnis, wird es beschnitten und nicht mit Rand gezeigt.
+const inhalt = (bild ? bilder[bild] : kleines ? zeichen[kleines] : '').replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ');
+---
+
+<span class:list={['zeichnung', cls]} aria-hidden="true" set:html={inhalt} />
+
+<style>
+  .zeichnung { display: block; }
+  .zeichnung :global(svg) { display: block; width: 100%; height: auto; }
+</style>

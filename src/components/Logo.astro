@@ -1,6 +1,6 @@
 ---
-interface Props { word?: boolean; class?: string; big?: boolean }
-const { word = true, class: cls = '', big = false } = Astro.props;
+interface Props { word?: boolean; class?: string; big?: boolean; /** Weiße Schrift für dunklen Grund. */ hell?: boolean }
+const { word = true, class: cls = '', big = false, hell = false } = Astro.props;
 ---
 
 <span class:list={['inline-flex items-center gap-2.5', cls]}>
@@ -13,8 +13,8 @@ const { word = true, class: cls = '', big = false } = Astro.props;
   </span>
   {
     word && (
-      <span class:list={['font-display font-bold leading-none text-ink', big ? 'text-3xl' : 'text-[1.3rem]']}>
-        Skill<span class="text-brand-600">-</span>Lens
+      <span class:list={['font-display font-bold leading-none', hell ? 'text-white' : 'text-ink', big ? 'text-3xl' : 'text-[1.3rem]']}>
+        Skill<span class:list={[!hell && 'text-brand-600']}>-</span>Lens
       </span>
     )
   }
