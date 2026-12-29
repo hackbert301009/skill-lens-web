@@ -14,19 +14,19 @@ await seite.evaluate(() => {
   const logo = document.querySelector('header nav > a').cloneNode(true);
   const start = document.querySelector('.sl-start');
   document.body.replaceChildren(start);
-  const [text, buehne] = start.firstElementChild.children;
-  // Knöpfe und Zahlen gehören nicht auf ein Bild, das bei anderen gespeichert bleibt.
-  [...text.children].slice(2).forEach((el) => el.remove());
-  const zeile = document.createElement('p');
-  zeile.textContent = 'Die App für den Alltag. Schritt für Schritt, in einfacher Sprache. Kostenlos.';
-  zeile.style.cssText = 'margin-top:20px;font-size:27px;line-height:1.4;color:var(--color-muted)';
-  text.append(zeile);
-  text.prepend(logo);
-  logo.style.cssText = 'display:inline-block;margin-bottom:44px;zoom:1.35;text-decoration:none';
+  const innen = start.firstElementChild;
+  const [titel, tueren] = innen.children;
   start.style.cssText = 'height:630px';
-  start.firstElementChild.style.cssText = 'display:grid;grid-template-columns:540px 1fr;gap:36px;height:630px;max-width:none;padding:0 40px 0 60px;align-items:center';
-  text.querySelector('h1').style.fontSize = '82px';
-  buehne.style.height = '540px';
+  innen.style.cssText = 'max-width:none;padding:34px 44px 0';
+  // Knöpfe und Zahlen gehören nicht auf ein Bild, das bei anderen gespeichert bleibt.
+  tueren.querySelectorAll('.sl-tuertext > :is(a, p:last-child)').forEach((el) => el.remove());
+  titel.style.cssText = 'display:flex;justify-content:space-between;align-items:center';
+  titel.querySelector('h1').style.fontSize = '76px';
+  titel.lastElementChild.replaceWith(logo);
+  logo.style.cssText = 'zoom:1.5;text-decoration:none';
+  tueren.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px';
+  for (const tuer of tueren.children) tuer.style.cssText = 'height:456px;grid-template-columns:1fr 250px';
+  tueren.querySelectorAll('.sl-tuertext p').forEach((el) => (el.style.fontSize = '25px'));
 });
 await seite.evaluate(() => document.fonts.ready);
 await seite.waitForTimeout(500);

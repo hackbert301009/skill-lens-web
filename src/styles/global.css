@@ -131,6 +131,9 @@
   .btn:active { transform: translateY(1px); }
   .btn-primary { background: var(--color-brand); color: #fff; box-shadow: var(--shadow-soft); }
   .btn-primary:hover { background: #3450d4; text-decoration: none; box-shadow: var(--shadow-lift); }
+  /* Der Shop: Honiggelb wie seine Fläche auf der Startseite */
+  .btn-laden { background: var(--color-honey); color: var(--color-ink); border-color: var(--color-ink); }
+  .btn-laden:hover { background: #ffdf94; text-decoration: none; }
   .btn-secondary { background: var(--color-surface); color: var(--color-ink); border-color: var(--color-line-strong); }
   .btn-secondary:hover { border-color: var(--color-brand); color: var(--color-brand-600); text-decoration: none; }
 

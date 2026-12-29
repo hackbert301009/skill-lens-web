@@ -97,7 +97,10 @@ const sticker = quer(
   + stern(62, 74, 0.42, W) + stern(346, 230, 0.42, W) + stern(338, 58, 0.3, R) + stern(66, 236, 0.3, R),
 );
 
+const kleber = svg('-4 16 62 158', `<rect x="6" y="20" width="42" height="30" fill="${W}" ${st()}/><rect y="44" width="54" height="126" rx="8" fill="${K}" ${st()}/><rect y="78" width="54" height="54" fill="${W}" ${st(4)}/>`);
+
 export const bilder = {
+  kleber,
   haende: svg('-76 0 452 339', wand(-76, 452) + h[2][0]),
   tisch: tischQuer[4],
   kaffee,

@@ -8,7 +8,7 @@ import shotStart from '../assets/shots/shot-start.png';
 import DownloadCount from '../components/DownloadCount.astro';
 import ShopAbschnitt from '../components/ShopAbschnitt.astro';
 import { geld } from '../data/geld.mjs';
-import { shopAn } from '../data/shop.mjs';
+import { BLATT, dateiUrl, SHOP, shopAn, VORLAGE } from '../data/shop.mjs';
 
 const homeFeatures = features.slice(0, 6);
 const [lokal, cloud] = editions;
@@ -27,31 +27,54 @@ const wege = [
 ---
 
 <Base>
-  <!-- START -->
+  <!-- START: App und Shop stehen gleich groß nebeneinander -->
   <section class="sl-start overflow-hidden">
-    <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 pt-10 pb-12 sm:pt-14 lg:grid-cols-[1fr_1.1fr] lg:gap-14 lg:pb-16">
-      <div>
+    <div class="mx-auto max-w-7xl px-5 pt-9 pb-12 sm:pt-12 lg:pb-16">
+      <div class="sl-titel grid items-end gap-x-14 gap-y-5 lg:grid-cols-[auto_1fr]">
         <h1 class="text-[clamp(3rem,14vw,4.25rem)] leading-none xl:text-[5.25rem]">
           Ich schaff <span class="sl-underline">das!</span>
         </h1>
-        <p class="mt-6 font-display text-2xl leading-snug font-bold text-brand-600 sm:text-[1.75rem]">
-          Speziell für Menschen mit Lernschwierigkeiten.
-        </p>
-        <p class="mt-4 max-w-xl text-xl text-muted">
-          Skill-Lens erklärt Aufgaben in einfachen Worten und ruhigen Schritten. Mit großen Knöpfen,
-          Kamera-Hilfe und viel Ermutigung.
-        </p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a href="/download" class="btn btn-primary btn-gross"><Icon name="download" class="h-5 w-5" /> App holen</a>
-          <a href="/funktionen" class="btn btn-secondary btn-gross">So funktioniert es <Icon name="arrow" class="h-5 w-5" /></a>
+        <div>
+          <p class="font-display text-2xl leading-snug font-bold text-brand-600">
+            Speziell für Menschen mit Lernschwierigkeiten.
+          </p>
+          <p class="mt-1 text-xl text-muted">
+            {shopAn ? 'Lern Aufgaben aus dem Alltag, Schritt für Schritt. Auf dem Handy oder auf Papier.' : 'Lern Aufgaben aus dem Alltag, Schritt für Schritt.'}
+          </p>
         </div>
-        <p class="mt-5 text-lg text-muted">Kostenlos · Für Android · <DownloadCount variant="zeile" class="whitespace-nowrap" /></p>
       </div>
 
-      <div class="sl-buehne matte">
-        <div class="sl-karte sl-karte-1" aria-hidden="true"><Zeichnung bild="haende" /><span>Hände waschen</span></div>
-        <div class="sl-karte sl-karte-2" aria-hidden="true"><Zeichnung bild="tisch" /><span>Tisch decken</span></div>
-        <PhoneFrame class="sl-handy" src={shotStart} alt="Startbildschirm von Skill-Lens: Frage Was möchtest du heute lernen mit großen Kacheln für Hände waschen, Tisch decken und Kaffee machen." />
+      <div class:list={['sl-tueren mt-8 grid gap-6 lg:mt-10', shopAn && 'lg:grid-cols-2']}>
+        <section class="sl-tuer matte text-white" aria-labelledby="tuer-app">
+          <div class="sl-tuertext">
+            <h2 id="tuer-app" class="text-4xl text-white sm:text-5xl">Die App</h2>
+            <p class="mt-3 text-xl">Sie sagt dir jeden Schritt an. Mit großen Knöpfen und Kamera-Hilfe.</p>
+            <a href="/download" class="btn btn-gross mt-6 bg-white text-brand-600 hover:bg-brand-soft"><Icon name="download" class="h-5 w-5" /> App holen</a>
+            <a href="/funktionen" class="mt-3 inline-block py-2 text-lg font-bold text-white underline">So funktioniert es</a>
+            <p class="mt-2 text-lg">Kostenlos · Für Android<br /><DownloadCount variant="zeile" /></p>
+          </div>
+          <div class="sl-schau">
+            <PhoneFrame class="sl-handy" src={shotStart} alt="Startbildschirm von Skill-Lens: Frage Was möchtest du heute lernen mit großen Kacheln für Hände waschen, Tisch decken und Kaffee machen." />
+          </div>
+        </section>
+
+        {shopAn && (
+          <section class="sl-tuer sl-laden" aria-labelledby="tuer-shop">
+            <div class="sl-markise" aria-hidden="true"></div>
+            <div class="sl-tuertext">
+              <h2 id="tuer-shop" class="text-4xl sm:text-5xl">Der Shop</h2>
+              <p class="mt-3 text-xl">Mach deine eigene Anleitung auf Papier. Mit Fotos von deinem Ort.</p>
+              <a href={SHOP} class="btn btn-primary btn-gross mt-6">Zum Shop <Icon name="arrow" class="h-5 w-5" /></a>
+              <a href={VORLAGE} class="mt-3 inline-block py-2 text-lg font-bold text-brand-600 underline">Leere Vorlage ansehen</a>
+              <p class="mt-2 text-lg">Vorlage gratis · Ohne Konto<br />Zum Ausdrucken</p>
+            </div>
+            <div class="sl-schau">
+              <img class="sl-blatt" src={dateiUrl(BLATT)} width="720" height="1020" alt="Seite 1 der leeren Vorlage: nummerierte Zeilen mit Platz für Fotos und Sätze." />
+              <div class="sl-foto" aria-hidden="true"><Zeichnung bild="tisch" /></div>
+              <Zeichnung bild="kleber" class="sl-kleber" />
+            </div>
+          </section>
+        )}
       </div>
     </div>
   </section>
@@ -112,6 +135,8 @@ const wege = [
     </div>
   </section>
 
+  {shopAn && <ShopAbschnitt />}
+
   <!-- WAS DIE APP KANN -->
   <section class="mx-auto grid max-w-7xl gap-12 px-5 py-16 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-24">
     <div class="reveal lg:sticky lg:top-28 lg:self-start">
@@ -148,8 +173,6 @@ const wege = [
       ))}
     </ul>
   </section>
-
-  {shopAn && <ShopAbschnitt />}
 
   <!-- WAS ES HEUTE GIBT -->
   <section class="border-t border-line">
@@ -256,26 +279,41 @@ const wege = [
   }
   .btn-gross { min-height: 3.5rem; padding-inline: 1.9rem; font-size: 1.2rem; }
 
-  .sl-buehne { position: relative; height: 26rem; border-radius: 2rem; overflow: hidden; box-shadow: var(--shadow-lift); }
-  .sl-buehne :global(.sl-handy) { position: absolute; top: 2rem; left: 50%; width: 15rem; transform: translateX(-50%); }
-  .sl-karte {
-    display: none; position: absolute; width: 13.5rem; padding: 0.6rem 0.6rem 0.5rem; border-radius: 1rem;
-    background: #fff; color: var(--color-ink); font: 700 1.15rem/1.5 var(--font-display); text-align: center;
-    box-shadow: 0 14px 30px rgba(10, 16, 50, 0.35);
+  .sl-tuer { position: relative; display: grid; border-radius: 2rem; overflow: hidden; box-shadow: var(--shadow-lift); }
+  .sl-tuertext { padding: 1.75rem 1.5rem 0; }
+  .sl-schau { position: relative; height: 15rem; margin-top: 1.5rem; }
+  .sl-schau :global(.sl-handy) { position: absolute; top: 0.25rem; left: 50%; width: 15rem; transform: translateX(-50%); }
+
+  .sl-laden { background: var(--color-honey); }
+  /* Die Markise vom Schaufenster im Shop */
+  .sl-markise {
+    height: 2.75rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 60' preserveAspectRatio='none'%3E%3Cg stroke='%231b2559' stroke-width='3'%3E%3Cpath d='M0 1.500h48V38a24 18 0 0 1-48 0z' fill='%23e5734e'/%3E%3Cpath d='M48 1.500h48V38a24 18 0 0 1-48 0z' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 5rem 100% round no-repeat;
+    background-repeat: round no-repeat;
   }
-  .sl-karte :global(svg) { border-radius: 0.6rem; margin-bottom: 0.35rem; }
+  .sl-laden .sl-tuertext { padding-top: 1.25rem; }
+  .sl-blatt { position: absolute; top: 0.5rem; left: 50%; width: 15rem; max-width: none; border: 2.5px solid var(--color-ink); transform: translateX(-54%) rotate(-3deg); transform-origin: top; box-shadow: 0 14px 30px rgba(27, 37, 89, 0.25); }
+  .sl-foto { position: absolute; top: 7rem; left: 50%; width: 8rem; margin-left: 1rem; padding: 0.35rem; background: #fff; border: 2.5px solid var(--color-ink); transform: rotate(6deg); }
+  .sl-schau :global(.sl-kleber) { display: none; }
+
   @media (min-width: 40rem) {
-    .sl-buehne { height: 34rem; }
-    .sl-buehne :global(.sl-handy) { top: 2.75rem; left: 2.5rem; width: 19rem; transform: none; }
-    .sl-karte { display: block; }
-    .sl-karte-1 { right: 2.25rem; top: 3.5rem; transform: rotate(3deg); }
-    .sl-karte-2 { right: 3rem; top: 18.5rem; transform: rotate(-3deg); }
+    .sl-tuer { grid-template-columns: minmax(0, 1fr) 19rem; }
+    .sl-tuertext, .sl-laden .sl-tuertext { padding: 2.5rem 0 2rem 2.25rem; }
+    .sl-markise { grid-column: 1 / -1; height: 3.25rem; }
+    .sl-laden .sl-tuertext { padding-top: 1.75rem; }
+    .sl-schau { height: auto; min-height: 29rem; margin-top: 0; }
+    .sl-laden .sl-schau { min-height: 25.75rem; }
+    .sl-schau :global(.sl-handy) { top: 2.25rem; left: auto; right: 1.75rem; width: 16rem; transform: none; }
+    .sl-blatt { top: 1.75rem; left: 1rem; width: 16rem; transform: rotate(-3deg); }
+    .sl-foto { top: 10rem; left: 6.5rem; width: 10rem; margin-left: 0; }
+    .sl-schau :global(.sl-kleber) { display: block; position: absolute; right: 1rem; bottom: 1rem; width: 3.75rem; transform: rotate(12deg); }
   }
   @media (min-width: 64rem) and (max-width: 79.99rem) {
-    .sl-buehne :global(.sl-handy) { left: 1.5rem; width: 16rem; }
-    .sl-karte { width: 10.5rem; }
-    .sl-karte-1 { right: 1.25rem; }
-    .sl-karte-2 { right: 1.5rem; top: 17rem; }
+    .sl-tuer { grid-template-columns: minmax(0, 1fr) 13.5rem; }
+    .sl-tuertext, .sl-laden .sl-tuertext { padding-left: 1.5rem; }
+    .sl-schau :global(.sl-handy) { right: 1rem; width: 12.5rem; }
+    .sl-blatt { left: 0.5rem; width: 11.5rem; }
+    .sl-foto { left: 4rem; width: 8rem; }
   }
 
   /* Alle vier Bilder gleich hoch */

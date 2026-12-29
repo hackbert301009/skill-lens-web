@@ -17,9 +17,9 @@ const links = [
   { href: '/blog', label: 'Blog' },
   { href: '/open-source', label: 'Open Source' },
 ];
-// Die breite Leiste zeigt nur die wichtigsten Seiten. „Start“ ist das Logo, „App holen“ der Knopf rechts.
+// Die breite Leiste zeigt nur die wichtigsten Seiten. „Start“ ist das Logo. Shop und App sind die Knöpfe rechts.
 // Blog und Open Source stehen im Menü am Handy und im Fuß.
-const nurKlein = ['/', '/download', '/blog', '/open-source'];
+const nurKlein = ['/', '/download', '/shop', '/blog', '/open-source'];
 const breiteLinks = [...links.filter((l) => !nurKlein.includes(l.href)), { href: '/kontakt', label: 'Kontakt' }];
 ---
 
@@ -47,11 +47,12 @@ const breiteLinks = [...links.filter((l) => !nurKlein.includes(l.href)), { href:
     <div class="flex shrink-0 items-center gap-2">
       <a
         href="/leichte-sprache"
-        class="hidden items-center gap-2 whitespace-nowrap rounded-full border-2 border-brand-600 px-3.5 py-2 font-display font-semibold text-brand-600 no-underline hover:bg-brand-soft sm:inline-flex"
+        class="mr-1 hidden items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 font-display font-semibold text-brand-600 underline hover:bg-brand-soft md:inline-flex"
       >
         <Icon name="book" class="h-5 w-5" /> Einfache Sprache
       </a>
-      <a href="/download" class="btn btn-primary hidden sm:inline-flex">App holen</a>
+      {shopAn && <a href="/shop" aria-current={isActive('/shop') ? 'page' : undefined} class="btn btn-laden hidden sm:inline-flex">Shop</a>}
+      <a href="/download" aria-current={isActive('/download') ? 'page' : undefined} class="btn btn-primary hidden sm:inline-flex">App holen</a>
 
       <button
         id="nav-toggle"
@@ -72,8 +73,12 @@ const breiteLinks = [...links.filter((l) => !nurKlein.includes(l.href)), { href:
 
   <div id="nav-mobile" class="hidden min-h-0 overflow-y-auto overscroll-contain border-t border-line bg-paper xl:hidden">
     <div class="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-4">
+      <div class="mb-2 flex flex-wrap gap-3 sm:hidden">
+        <a href="/download" class="btn btn-primary flex-1 whitespace-nowrap">App holen</a>
+        {shopAn && <a href="/shop" class="btn btn-laden flex-1 whitespace-nowrap">Shop</a>}
+      </div>
       {
-        [...links, { href: '/leichte-sprache', label: 'Einfache Sprache' }].map((l) => (
+        [...links.filter((l) => !['/download', '/shop'].includes(l.href)), { href: '/leichte-sprache', label: 'Einfache Sprache' }, { href: '/kontakt', label: 'Kontakt' }].map((l) => (
           <a
             href={l.href}
             aria-current={isActive(l.href) ? 'page' : undefined}
@@ -86,7 +91,6 @@ const breiteLinks = [...links.filter((l) => !nurKlein.includes(l.href)), { href:
           </a>
         ))
       }
-      <a href="/kontakt" class="btn btn-primary mt-2">Kontakt</a>
     </div>
   </div>
 </header>
